@@ -347,55 +347,82 @@ export default function Legal({ type, project = 'shai' }: LegalProps) {
 
   const renderFuelTrackerPrivacy = () => (
     <>
-      <h1 style={{ fontFamily: '"Playfair Display", serif', fontSize: '2.5rem', marginBottom: '8px' }}>Politique de Confidentialité</h1>
-      <p style={{ color: '#aaa', marginBottom: '32px' }}>Dernière mise à jour : 9 Octobre 2026</p>
-      
+      <h1 style={{ fontFamily: '"Playfair Display", serif', fontSize: '2.5rem', marginBottom: '8px' }}>Politique de Confidentialité — Fuel Tracker</h1>
+      <p style={{ color: '#aaa', marginBottom: '32px' }}>Dernière mise à jour : 14 novembre 2026</p>
+
       <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', lineHeight: '1.6' }}>
-        <p>Cette politique de confidentialité décrit la façon dont l'application Fuel Tracker recueille, utilise et protège vos informations personnelles.</p>
-        
+        <p>Cette politique décrit les données traitées par l'application Fuel Tracker — Prix Carburant (iOS et Android), pourquoi, et comment exercer vos droits. L'essentiel de l'application (carte, prix, calculateur) fonctionne sans compte.</p>
+
         <div>
-          <h3 style={{ color: '#fff', marginBottom: '8px' }}>1. Informations que nous collectons</h3>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>1. Données que nous traitons</h3>
           <ul style={{ color: '#ddd', paddingLeft: '20px' }}>
-            <li><strong>Informations de compte</strong> : Lors de la création de votre compte, nous pouvons collecter votre adresse e-mail, votre nom et d'autres informations de profil.</li>
-            <li><strong>Données d'utilisation et véhicules</strong> : Nous recueillons les données que vous saisissez concernant vos véhicules, vos pleins de carburant, vos dépenses et votre kilométrage.</li>
-            <li><strong>Données techniques</strong> : Nous pouvons collecter des informations sur votre appareil, votre système d'exploitation et des journaux de pannes (crash logs) pour améliorer la stabilité de l'application.</li>
+            <li><strong>Localisation (uniquement pendant l'utilisation de l'app)</strong> : si vous l'autorisez, votre position est utilisée sur votre appareil pour afficher les stations-service et bornes de recharge proches, comparer les prix et calculer un itinéraire. Les coordonnées sont envoyées aux services de données ouvertes interrogés (prix des carburants, géocodage, calcul d'itinéraire) sans être associées à votre identité. Fuel Tracker n'accède jamais à votre position en arrière-plan et ne conserve pas d'historique de vos déplacements.</li>
+            <li><strong>Compte (facultatif)</strong> : si vous créez un compte (e-mail, Se connecter avec Apple ou Google), nous traitons votre adresse e-mail, votre nom, un identifiant utilisateur et, le cas échéant, votre photo de profil, via Firebase Authentication (Google).</li>
+            <li><strong>Profil et préférences</strong> : stations favorites, véhicule, carburants préférés, consommation, rayon de recherche, préférences de notifications et de thèmes, stockés dans Cloud Firestore (Google) et liés à votre compte.</li>
+            <li><strong>Signalements de prix communautaires</strong> : lorsque vous signalez un prix à la pompe, nous enregistrons la station, le carburant, le prix, la date et votre identifiant utilisateur.</li>
+            <li><strong>Notifications</strong> : si vous activez les alertes de prix, un jeton de notification push de votre appareil est enregistré dans votre profil.</li>
+            <li><strong>Publicité</strong> : l'app affiche des publicités via Google AdMob. Sur iOS, l'identifiant publicitaire (IDFA) n'est utilisé que si vous l'acceptez dans la fenêtre « App Tracking Transparency » ; sinon, seules des publicités non personnalisées sont demandées. Dans l'UE, un formulaire de consentement (Google UMP) vous permet de choisir, et vous pouvez modifier ce choix à tout moment dans Profil &gt; Gestion des cookies &amp; publicités. AdMob peut traiter des données techniques (type d'appareil, adresse IP, interactions avec les publicités).</li>
+            <li><strong>Stockage local</strong> : réglages et cache des stations sont conservés sur votre appareil.</li>
           </ul>
         </div>
 
         <div>
-          <h3 style={{ color: '#fff', marginBottom: '8px' }}>2. Utilisation de vos informations</h3>
-          <p style={{ color: '#ddd' }}>Vos informations sont utilisées pour :</p>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>2. Ce que nous ne faisons pas</h3>
           <ul style={{ color: '#ddd', paddingLeft: '20px' }}>
-            <li>Fournir, maintenir et améliorer notre service.</li>
-            <li>Calculer vos statistiques de consommation et de dépenses.</li>
-            <li>Sécuriser votre compte (via Firebase Authentication).</li>
-            <li>Vous fournir un support technique.</li>
+            <li>Nous ne vendons ni ne louons vos données personnelles.</li>
+            <li>Nous n'utilisons pas d'outil d'analyse d'audience ni de suivi de plantage tiers dans l'app.</li>
+            <li>Nous ne suivons pas votre position en arrière-plan.</li>
           </ul>
         </div>
 
         <div>
-          <h3 style={{ color: '#fff', marginBottom: '8px' }}>3. Partage des informations</h3>
-          <p style={{ color: '#ddd' }}>Nous ne vendons, n'échangeons ni ne louons vos informations personnelles à des tiers. Les données peuvent être stockées et traitées via des services tiers de confiance (comme Google/Firebase) uniquement dans le but de faire fonctionner l'application.</p>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>3. Finalités et bases légales</h3>
+          <ul style={{ color: '#ddd', paddingLeft: '20px' }}>
+            <li>Fournir les fonctions de l'app (carte, prix, calculateur, favoris, alertes) : exécution du service.</li>
+            <li>Gérer votre compte et synchroniser vos données : exécution du service.</li>
+            <li>Afficher des publicités qui financent l'app gratuite : consentement pour la publicité personnalisée, intérêt légitime pour la publicité non personnalisée.</li>
+            <li>Améliorer la fiabilité des prix grâce aux signalements : intérêt légitime.</li>
+          </ul>
         </div>
 
         <div>
-          <h3 style={{ color: '#fff', marginBottom: '8px' }}>4. Sécurité des données</h3>
-          <p style={{ color: '#ddd' }}>Nous mettons en œuvre des mesures de sécurité appropriées pour protéger vos informations contre l'accès non autorisé, l'altération, la divulgation ou la destruction. Toutefois, aucune méthode de transmission sur Internet ou de stockage électronique n'est sûre à 100%.</p>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>4. Prestataires</h3>
+          <p style={{ color: '#ddd' }}>Google Firebase (Authentication, Cloud Firestore), Google AdMob, ainsi que les services de données ouvertes interrogés pour les prix, le géocodage et les itinéraires (par ex. prix-carburants.gouv.fr, OpenStreetMap / OSRM). Ces prestataires peuvent traiter des données hors de l'Union européenne, avec les garanties prévues par le RGPD.</p>
         </div>
 
         <div>
-          <h3 style={{ color: '#fff', marginBottom: '8px' }}>5. Vos droits</h3>
-          <p style={{ color: '#ddd' }}>Vous avez le droit de consulter, de modifier ou de supprimer vos informations personnelles à tout moment depuis les paramètres de l'application. Vous pouvez également demander la suppression de votre compte.</p>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>5. Durée de conservation</h3>
+          <p style={{ color: '#ddd' }}>Les données de compte, de profil et les signalements sont conservés tant que votre compte existe. Lorsque vous supprimez votre compte, votre profil Firestore et votre compte Firebase Authentication sont supprimés immédiatement ; les données locales sont effacées de l'appareil.</p>
         </div>
 
         <div>
-          <h3 style={{ color: '#fff', marginBottom: '8px' }}>6. Modifications de cette politique</h3>
-          <p style={{ color: '#ddd' }}>Nous pouvons mettre à jour cette politique de confidentialité de temps à autre. Toute modification sera publiée sur cette page avec une date de mise à jour modifiée.</p>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>6. Supprimer votre compte</h3>
+          <p style={{ color: '#ddd' }}>Vous pouvez supprimer votre compte et vos données à tout moment directement dans l'application : Profil &gt; Supprimer mon compte. Sans compte, aucune donnée personnelle n'est stockée sur nos serveurs.</p>
         </div>
 
         <div>
-          <h3 style={{ color: '#fff', marginBottom: '8px' }}>7. Nous contacter</h3>
-          <p style={{ color: '#ddd' }}>Si vous avez des questions concernant cette politique de confidentialité, veuillez nous contacter via l'application.</p>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>7. Vos droits</h3>
+          <p style={{ color: '#ddd' }}>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité, ainsi que du droit de retirer votre consentement à tout moment. Vous pouvez aussi introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>
+        </div>
+
+        <div>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>8. Mineurs</h3>
+          <p style={{ color: '#ddd' }}>L'application ne s'adresse pas spécifiquement aux enfants de moins de 13 ans et ne collecte pas sciemment leurs données.</p>
+        </div>
+
+        <div>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>9. Sécurité</h3>
+          <p style={{ color: '#ddd' }}>Les échanges avec nos serveurs sont chiffrés (HTTPS) et l'accès aux données Firestore est limité par des règles de sécurité : chaque utilisateur ne peut lire et modifier que son propre profil.</p>
+        </div>
+
+        <div>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>10. Modifications</h3>
+          <p style={{ color: '#ddd' }}>Nous pouvons mettre à jour cette politique ; la date de mise à jour ci-dessus sera alors modifiée.</p>
+        </div>
+
+        <div>
+          <h3 style={{ color: '#fff', marginBottom: '8px' }}>11. Contact</h3>
+          <p style={{ color: '#ddd' }}>Pour toute question ou demande concernant vos données : depuis l'application (Profil &gt; Nous contacter) ou via la page <a href="/contact" style={{ color: '#fff' }}>contact</a> de ce site.</p>
         </div>
       </div>
     </>
@@ -414,7 +441,7 @@ export default function Legal({ type, project = 'shai' }: LegalProps) {
 
         <div>
           <h3 style={{ color: '#fff', marginBottom: '8px' }}>2. Description du service</h3>
-          <p style={{ color: '#ddd' }}>Fuel Tracker est une application mobile conçue pour aider les utilisateurs à suivre leur consommation de carburant, leurs dépenses liées aux véhicules et leurs statistiques de conduite.</p>
+          <p style={{ color: '#ddd' }}>Fuel Tracker est une application mobile qui affiche les prix des carburants et les bornes de recharge à partir des données ouvertes officielles, permet de comparer les stations, d'estimer le coût d'un plein selon votre véhicule et de signaler des prix. Les prix sont fournis à titre indicatif.</p>
         </div>
 
         <div>
@@ -424,7 +451,7 @@ export default function Legal({ type, project = 'shai' }: LegalProps) {
 
         <div>
           <h3 style={{ color: '#fff', marginBottom: '8px' }}>4. Propriété intellectuelle</h3>
-          <p style={{ color: '#ddd' }}>Tous les éléments présents dans l'application (textes, images, logos, code) sont la propriété exclusive des créateurs de Fuel Tracker. Toute reproduction, distribution ou modification non autorisée est strictement interdite.</p>
+          <p style={{ color: '#ddd' }}>Le nom, le logo, les textes et le code propres à Fuel Tracker sont la propriété de leur créateur ; toute reproduction non autorisée est interdite. Certains composants sont des logiciels libres utilisés sous leur propre licence (notamment Plein., licence MIT), listés dans l'app : Profil &gt; Licences open source. Les données de prix proviennent de sources ouvertes officielles.</p>
         </div>
 
         <div>
