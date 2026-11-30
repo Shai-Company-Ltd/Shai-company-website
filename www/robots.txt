@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shaicompany.com/sitemap.xml
