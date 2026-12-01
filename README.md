@@ -2,11 +2,13 @@
 
 Dépôt du site [shaicompany.com](https://shaicompany.com).
 
-Le site public est pour le moment une **page de maintenance** (refonte en cours), thème noir, d’après la mise en page de la [page de maintenance Stadtpuls](https://github.com/technologiestiftung/stadtpuls-maintenance-page) (Technologiestiftung Berlin, licence MIT — voir `NOTICE`). Les textes, le logo et l’image d’arrière-plan sont ceux de Shai Company. Aucun logo ni texte de Stadtpuls, du CityLAB ou de Berlin n’est repris.
+Le site public est une **page de maintenance** (refonte en cours), dans le style de la [page de maintenance Stadtpuls](https://github.com/technologiestiftung/stadtpuls-maintenance-page) (Technologiestiftung Berlin, licence MIT — voir `NOTICE`) : fond violet, logo couleur Shai Company. Les textes, le logo et l’image d’arrière-plan sont ceux de Shai Company. Aucun logo ni texte de Stadtpuls, du CityLAB ou de Berlin n’est repris.
+
+Les pages légales sont des pages HTML statiques, au même graphisme. Leurs textes sont ceux qui étaient déjà en ligne.
 
 ## Ancien site
 
-L’ancien site vitrine React n’est plus dans `main`. Il est conservé par le tag annoté **[`v1-ancien-site`](https://github.com/Shai-Company-Ltd/Shai-company-website/releases/tag/v1-ancien-site)** (dernier état avant la page de maintenance).
+L’ancien site vitrine React n’est plus dans `main` ni sur le serveur. Il est conservé par le tag annoté **[`v1-ancien-site`](https://github.com/Shai-Company-Ltd/Shai-company-website/releases/tag/v1-ancien-site)**.
 
 ```bash
 git checkout v1-ancien-site
@@ -14,25 +16,27 @@ git checkout v1-ancien-site
 
 ## Contenu de `main`
 
-- `index.html` / `maintenance.html` et le dossier `maintenance/` : page actuellement en ligne (accueil), thème noir
-- `variants/light/` : même page en thème blanc, prévisualisation sur https://shaicompany.com/maintenance-blanc/ (ce n’est pas l’accueil)
-- `legal/` : copies des pages légales obligatoires (voir `legal/README.md`)
+- `index.html` / `maintenance.html` et le dossier `maintenance/` : page d’accueil actuellement en ligne
+- `legal/` : pages légales statiques (voir `legal/README.md`)
 - `app-ads.txt` : fichier AdMob servi à la racine
 - `NOTICE` : attribution MIT de la mise en page Stadtpuls
 - `deploy/` : notes de déploiement, extrait nginx, captures d’écran
 
-Pages légales toujours servies sur le VPS : `/privacy`, `/cgu`, `/notianote/privacy`, `/left-to-live/privacy`, `/love-map/privacy`, `/love-map/cgu`, `/1jour1fait/confidentialite`, `/1jour1fait/privacy`.
+Pages légales : `/privacy`, `/cgu`, `/notianote/privacy`, `/notianote/cgu`, `/left-to-live/privacy`, `/left-to-live/cgu`, `/love-map/privacy`, `/love-map/cgu`, `/fuel-tracker/privacy`, `/fuel-tracker/cgu`, `/1jour1fait/confidentialite`, `/1jour1fait/privacy`.
 
 ## Déploiement (VPS)
 
-Le site tourne sur le VPS (`141.11.185.92`), vhost nginx `shaicompany.com`. La racine web historique est `/var/www/shaiscompany`. L’accueil est servi par `location = /` → `maintenance.html`. **Ne pas retirer ni écraser** les autres routes (`/privacy`, `/cgu`, `/app-ads.txt`, `/1jour1fait/*`, pages Love Map, etc.) ni le bundle SPA (`index.html`, `/assets/`) qui les sert.
+Le site tourne sur le VPS (`141.11.185.92`), vhost nginx `shaicompany.com`. La racine web historique est `/var/www/shaiscompany`. L’accueil est servi par `location = /` → `maintenance.html`.
 
-1. Sauvegarder le vhost et `maintenance.html` actuel, par exemple :  
-   `mkdir -p /root/backup-maintenance-<horodatage> && cp /etc/nginx/sites-available/shaicompany.com /var/www/shaiscompany/maintenance.html /root/backup-maintenance-<horodatage>/`
-2. Copier `maintenance.html` vers `/var/www/shaiscompany/maintenance.html`
-3. Copier le contenu de `maintenance/` (styles, polices, images, vendor, `manifest.json`) vers `/var/www/shaiscompany/maintenance/`
-4. Pour la prévisualisation blanche : copier `variants/light/` vers `/var/www/shaiscompany/maintenance-blanc/` (y compris `index.html`). Cette URL ne doit pas remplacer l’accueil.
-5. Ne pas déployer l’`index.html` du dépôt (page de maintenance) par-dessus le `index.html` du SPA. Si le vhost n’a pas été modifié, un `nginx -t` / reload n’est pas nécessaire.
-6. Vérifier `https://shaicompany.com/` (en ciblant l’IP du VPS), `https://shaicompany.com/maintenance-blanc/`, ainsi que les routes légales et les autres vhosts.
+**Ne pas** déployer l’`index.html` du dépôt par-dessus un ancien bundle SPA s’il était encore là : cet `index.html` est une copie de la page de maintenance. Le SPA ne doit plus être servi.
+
+1. Sauvegarder le vhost, le webroot (y compris `index.html` / `assets/` s’ils existent encore) et `/var/www/shaicompany-1jour1fait`.
+2. Copier `maintenance.html` vers `/var/www/shaiscompany/maintenance.html`.
+3. Copier le dossier `maintenance/` vers `/var/www/shaiscompany/maintenance/`.
+4. Copier `legal/privacy`, `legal/cgu`, `legal/notianote`, `legal/left-to-live`, `legal/love-map`, `legal/fuel-tracker` vers les mêmes chemins sous `/var/www/shaiscompany/`.
+5. Copier `legal/1jour1fait/*.html` vers `/var/www/shaicompany-1jour1fait/`.
+6. Retirer le SPA (`/var/www/shaiscompany/index.html` du bundle React et `/var/www/shaiscompany/assets/`). Ne pas toucher à `app-ads.txt`.
+7. Remplacer le bloc nginx qui envoyait les routes légales vers le SPA par les emplacements statiques (voir `deploy/nginx-legal-excerpt.conf`). `nginx -t` puis recharger.
+8. Vérifier `https://shaicompany.com/` et toutes les routes légales (en ciblant l’IP du VPS), ainsi que les autres vhosts.
 
 Contact : [contact@shaicompany.com](mailto:contact@shaicompany.com)
