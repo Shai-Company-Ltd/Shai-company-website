@@ -14,7 +14,8 @@ git checkout v1-ancien-site
 
 ## Contenu de `main`
 
-- `index.html` / `maintenance.html` et le dossier `maintenance/` : page actuellement en ligne (accueil)
+- `index.html` / `maintenance.html` et le dossier `maintenance/` : page actuellement en ligne (accueil), thème noir
+- `variants/light/` : même page en thème blanc, prévisualisation sur https://shaicompany.com/maintenance-blanc/ (ce n’est pas l’accueil)
 - `legal/` : copies des pages légales obligatoires (voir `legal/README.md`)
 - `app-ads.txt` : fichier AdMob servi à la racine
 - `NOTICE` : attribution MIT de la mise en page Stadtpuls
@@ -30,7 +31,8 @@ Le site tourne sur le VPS (`141.11.185.92`), vhost nginx `shaicompany.com`. La r
    `mkdir -p /root/backup-maintenance-<horodatage> && cp /etc/nginx/sites-available/shaicompany.com /var/www/shaiscompany/maintenance.html /root/backup-maintenance-<horodatage>/`
 2. Copier `maintenance.html` vers `/var/www/shaiscompany/maintenance.html`
 3. Copier le contenu de `maintenance/` (styles, polices, images, vendor, `manifest.json`) vers `/var/www/shaiscompany/maintenance/`
-4. Ne pas déployer `index.html` du dépôt par-dessus le `index.html` du SPA. Si le vhost n’a pas été modifié, un `nginx -t` / reload n’est pas nécessaire.
-5. Vérifier `https://shaicompany.com/` (en ciblant l’IP du VPS) ainsi que les routes légales et les autres vhosts.
+4. Pour la prévisualisation blanche : copier `variants/light/` vers `/var/www/shaiscompany/maintenance-blanc/` (y compris `index.html`). Cette URL ne doit pas remplacer l’accueil.
+5. Ne pas déployer l’`index.html` du dépôt (page de maintenance) par-dessus le `index.html` du SPA. Si le vhost n’a pas été modifié, un `nginx -t` / reload n’est pas nécessaire.
+6. Vérifier `https://shaicompany.com/` (en ciblant l’IP du VPS), `https://shaicompany.com/maintenance-blanc/`, ainsi que les routes légales et les autres vhosts.
 
 Contact : [contact@shaicompany.com](mailto:contact@shaicompany.com)
