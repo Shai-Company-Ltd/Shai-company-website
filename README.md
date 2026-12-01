@@ -32,7 +32,7 @@ Le site tourne sur le VPS (`141.11.185.92`), vhost nginx `shaicompany.com`. La r
 
 1. Sauvegarder le vhost, le webroot (y compris `index.html` / `assets/` s’ils existent encore) et `/var/www/shaicompany-1jour1fait`.
 2. Copier `maintenance.html` vers `/var/www/shaiscompany/maintenance.html`.
-3. Copier le dossier `maintenance/` vers `/var/www/shaiscompany/maintenance/` (y compris `styles.v20261201c.css` — le nom versionné évite le cache navigateur).
+3. Copier le dossier `maintenance/` vers `/var/www/shaiscompany/maintenance/` (y compris `styles.v20261201d.css` — le nom versionné évite le cache navigateur).
 4. Copier `legal/privacy`, `legal/cgu`, `legal/notianote`, `legal/left-to-live`, `legal/love-map`, `legal/fuel-tracker` vers les mêmes chemins sous `/var/www/shaiscompany/`.
 5. Copier `legal/1jour1fait/*.html` vers `/var/www/shaicompany-1jour1fait/`.
 6. Retirer le SPA (`/var/www/shaiscompany/index.html` du bundle React et `/var/www/shaiscompany/assets/`). Ne pas toucher à `app-ads.txt`.
