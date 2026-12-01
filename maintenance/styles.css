@@ -227,8 +227,7 @@ footer {
   flex-wrap: wrap;
   gap: 10rem;
   list-style: none;
-  margin: 0;
-  padding: 0;
+  /* padding and margin come from .container (centered, same as credits/content) */
 }
 .finance > ul > li {
   display: flex;
@@ -239,11 +238,12 @@ footer {
 }
 .finance img,
 .finance .brand-logo {
-  height: 10rem;
+  height: 14rem;
   width: auto;
-  max-width: 80rem;
-  max-height: 10rem;
+  max-width: 36rem;
+  max-height: 14rem;
   object-fit: contain;
+  display: block;
 }
 .finance a { color: var(--blue); }
 
