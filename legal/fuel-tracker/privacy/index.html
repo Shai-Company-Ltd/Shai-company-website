@@ -8,7 +8,7 @@
 <link href="/maintenance/images/favicons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/maintenance/images/favicons/apple-touch-icon.png" rel="apple-touch-icon"/>
 <link href="/maintenance/vendor/css/preflight-2.2.17.css" rel="stylesheet"/>
-<link href="/maintenance/styles.css" rel="stylesheet"/>
+<link href="/maintenance/styles.v20261201c.css" rel="stylesheet"/>
 <meta content="index, follow" name="robots"/>
 <title>Politique de confidentialité — Fuel Tracker</title>
 <meta content="Politique de confidentialité de l’application Fuel Tracker." name="description"/>
@@ -46,37 +46,165 @@
 <p>Cette politique décrit les données traitées par l'application Fuel Tracker — Prix Carburant (iOS et Android), pourquoi, et comment exercer vos droits. L'essentiel de l'application (carte, prix, calculateur) fonctionne sans compte.</p><div><h3>1. Données que nous traitons</h3><ul><li><strong>Localisation (uniquement pendant l'utilisation de l'app)</strong> : si vous l'autorisez, votre position est utilisée sur votre appareil pour afficher les stations-service et bornes de recharge proches, comparer les prix et calculer un itinéraire. Les coordonnées sont envoyées aux services de données ouvertes interrogés (prix des carburants, géocodage, calcul d'itinéraire) sans être associées à votre identité. Fuel Tracker n'accède jamais à votre position en arrière-plan et ne conserve pas d'historique de vos déplacements.</li><li><strong>Compte (facultatif)</strong> : si vous créez un compte (e-mail, Se connecter avec Apple ou Google), nous traitons votre adresse e-mail, votre nom, un identifiant utilisateur et, le cas échéant, votre photo de profil, via Firebase Authentication (Google).</li><li><strong>Profil et préférences</strong> : stations favorites, véhicule, carburants préférés, consommation, rayon de recherche, préférences de notifications et de thèmes, stockés dans Cloud Firestore (Google) et liés à votre compte.</li><li><strong>Signalements de prix communautaires</strong> : lorsque vous signalez un prix à la pompe, nous enregistrons la station, le carburant, le prix, la date et votre identifiant utilisateur.</li><li><strong>Notifications</strong> : si vous activez les alertes de prix, un jeton de notification push de votre appareil est enregistré dans votre profil.</li><li><strong>Publicité</strong> : l'app affiche des publicités via Google AdMob. Sur iOS, l'identifiant publicitaire (IDFA) n'est utilisé que si vous l'acceptez dans la fenêtre « App Tracking Transparency » ; sinon, seules des publicités non personnalisées sont demandées. Dans l'UE, un formulaire de consentement (Google UMP) vous permet de choisir, et vous pouvez modifier ce choix à tout moment dans Profil &gt; Gestion des cookies &amp; publicités. AdMob peut traiter des données techniques (type d'appareil, adresse IP, interactions avec les publicités).</li><li><strong>Stockage local</strong> : réglages et cache des stations sont conservés sur votre appareil.</li></ul></div><div><h3>2. Ce que nous ne faisons pas</h3><ul><li>Nous ne vendons ni ne louons vos données personnelles.</li><li>Nous n'utilisons pas d'outil d'analyse d'audience ni de suivi de plantage tiers dans l'app.</li><li>Nous ne suivons pas votre position en arrière-plan.</li></ul></div><div><h3>3. Finalités et bases légales</h3><ul><li>Fournir les fonctions de l'app (carte, prix, calculateur, favoris, alertes) : exécution du service.</li><li>Gérer votre compte et synchroniser vos données : exécution du service.</li><li>Afficher des publicités qui financent l'app gratuite : consentement pour la publicité personnalisée, intérêt légitime pour la publicité non personnalisée.</li><li>Améliorer la fiabilité des prix grâce aux signalements : intérêt légitime.</li></ul></div><div><h3>4. Prestataires</h3><p>Google Firebase (Authentication, Cloud Firestore), Google AdMob, ainsi que les services de données ouvertes interrogés pour les prix, le géocodage et les itinéraires (par ex. prix-carburants.gouv.fr, OpenStreetMap / OSRM). Ces prestataires peuvent traiter des données hors de l'Union européenne, avec les garanties prévues par le RGPD.</p></div><div><h3>5. Durée de conservation</h3><p>Les données de compte, de profil et les signalements sont conservés tant que votre compte existe. Lorsque vous supprimez votre compte, votre profil Firestore et votre compte Firebase Authentication sont supprimés immédiatement ; les données locales sont effacées de l'appareil.</p></div><div><h3>6. Supprimer votre compte</h3><p>Vous pouvez supprimer votre compte et vos données à tout moment directement dans l'application : Profil &gt; Supprimer mon compte. Sans compte, aucune donnée personnelle n'est stockée sur nos serveurs.</p></div><div><h3>7. Vos droits</h3><p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité, ainsi que du droit de retirer votre consentement à tout moment. Vous pouvez aussi introduire une réclamation auprès de la CNIL (www.cnil.fr).</p></div><div><h3>8. Mineurs</h3><p>L'application ne s'adresse pas spécifiquement aux enfants de moins de 13 ans et ne collecte pas sciemment leurs données.</p></div><div><h3>9. Sécurité</h3><p>Les échanges avec nos serveurs sont chiffrés (HTTPS) et l'accès aux données Firestore est limité par des règles de sécurité : chaque utilisateur ne peut lire et modifier que son propre profil.</p></div><div><h3>10. Modifications</h3><p>Nous pouvons mettre à jour cette politique ; la date de mise à jour ci-dessus sera alors modifiée.</p></div><div><h3>11. Contact</h3><p>Pour toute question ou demande concernant vos données : depuis l'application (Profil &gt; Nous contacter) ou via la page <a href="/contact">contact</a> de ce site.</p></div>
 </div>
 </div>
-<div class="content-container white-dot-pattern">
-<footer>
-<section class="finance">
-<ul class="container">
-<li>
+      <div class="content-container">
+        <div class="footer-mosaic" aria-hidden="true">
+          <svg class="footer-mosaic-svg" viewBox="0 0 1740 348" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="mosaic-dot" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect fill="#100C53" width="6" height="6"/>
+      <circle fill="#1E1A5A" cx="1.5" cy="1.5" r="1.5"/>
+    </pattern>
+    <pattern id="mosaic-logo" patternUnits="objectBoundingBox" width="1" height="1">
+      <image width="116" height="116" xlink:href="/maintenance/images/mosaic-logo.jpg"/>
+    </pattern>
+    <pattern id="mosaic-grad" patternUnits="objectBoundingBox" width="1" height="1">
+      <image width="116" height="116" xlink:href="/maintenance/images/mosaic-grad.jpg"/>
+    </pattern>
+    <pattern id="mosaic-wash" patternUnits="objectBoundingBox" width="1" height="1">
+      <image width="232" height="232" xlink:href="/maintenance/images/mosaic-wash.jpg"/>
+    </pattern>
+  </defs>
+  <g fill="none" stroke="none">
+    <rect x="290" y="174" width="116" height="116" fill="#E7EAF2"/>
+    <rect x="1160" y="174" width="116" height="116" fill="#E7EAF2"/>
+    <rect x="464" y="116" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1334" y="116" width="58" height="58" fill="#46ECA1"/>
+    <rect x="116" y="116" width="58" height="58" fill="#46ECA1"/>
+    <rect x="986" y="116" width="58" height="58" fill="#46ECA1"/>
+    <rect x="174" y="58" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="1044" y="58" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="116" y="58" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="986" y="58" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="290" y="290" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1160" y="290" width="58" height="58" fill="#46ECA1"/>
+    <rect x="0" y="232" width="58" height="58" fill="#46ECA1"/>
+    <rect x="870" y="232" width="58" height="58" fill="#46ECA1"/>
+    <rect x="638" y="290" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1508" y="290" width="58" height="58" fill="#46ECA1"/>
+    <rect x="812" y="290" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1682" y="290" width="58" height="58" fill="#46ECA1"/>
+    <rect x="232" y="232" width="58" height="58" fill="#0000C2"/>
+    <rect x="1102" y="232" width="58" height="58" fill="#0000C2"/>
+    <rect x="0" y="116" width="58" height="58" fill="#0000C2"/>
+    <rect x="870" y="116" width="58" height="58" fill="#0000C2"/>
+    <rect x="348" y="174" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1218" y="174" width="58" height="58" fill="#46ECA1"/>
+    <rect x="754" y="58" width="116" height="116" fill="url(#mosaic-dot)"/>
+    <rect x="1624" y="58" width="116" height="116" fill="url(#mosaic-dot)"/>
+    <rect x="522" y="116" width="116" height="116" fill="#E7EAF2"/>
+    <rect x="1392" y="116" width="116" height="116" fill="#E7EAF2"/>
+    <rect x="406" y="174" width="116" height="116" fill="url(#mosaic-grad)" style="mix-blend-mode:screen"/>
+    <rect x="1276" y="174" width="116" height="116" fill="url(#mosaic-grad)" style="mix-blend-mode:screen"/>
+    <rect x="406" y="174" width="116" height="116" fill="#46ECA1" style="mix-blend-mode:screen"/>
+    <rect x="1276" y="174" width="116" height="116" fill="#46ECA1" style="mix-blend-mode:screen"/>
+    <rect x="522" y="174" width="58" height="58" fill="#8330FF"/>
+    <rect x="1392" y="174" width="58" height="58" fill="#8330FF"/>
+    <rect x="174" y="116" width="116" height="116" fill="url(#mosaic-logo)" style="mix-blend-mode:screen"/>
+    <rect x="1044" y="116" width="116" height="116" fill="url(#mosaic-logo)" style="mix-blend-mode:screen"/>
+    <rect x="174" y="116" width="116" height="116" fill="#8330FF" style="mix-blend-mode:screen"/>
+    <rect x="1044" y="116" width="116" height="116" fill="#8330FF" style="mix-blend-mode:screen"/>
+    <rect x="58" y="116" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="928" y="116" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="290" y="116" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="1160" y="116" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="290" y="232" width="58" height="58" fill="#8330FF"/>
+    <rect x="1160" y="232" width="58" height="58" fill="#8330FF"/>
+    <rect x="58" y="174" width="58" height="58" fill="#8330FF"/>
+    <rect x="928" y="174" width="58" height="58" fill="#8330FF"/>
+    <rect x="754" y="232" width="58" height="58" fill="#8330FF"/>
+    <rect x="1624" y="232" width="58" height="58" fill="#8330FF"/>
+    <rect x="812" y="58" width="58" height="58" fill="#8330FF"/>
+    <rect x="1682" y="58" width="58" height="58" fill="#8330FF"/>
+    <rect x="522" y="58" width="116" height="116" fill="url(#mosaic-dot)"/>
+    <rect x="1392" y="58" width="116" height="116" fill="url(#mosaic-dot)"/>
+    <rect x="696" y="116" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1566" y="116" width="58" height="58" fill="#46ECA1"/>
+    <rect x="812" y="58" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="1682" y="58" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="696" y="0" width="58" height="58" fill="#0000C2"/>
+    <rect x="1566" y="0" width="58" height="58" fill="#0000C2"/>
+    <rect x="580" y="58" width="58" height="58" fill="#0000C2"/>
+    <rect x="1450" y="58" width="58" height="58" fill="#0000C2"/>
+    <rect x="754" y="0" width="58" height="58" fill="#0000C2"/>
+    <rect x="1624" y="0" width="58" height="58" fill="#0000C2"/>
+    <rect x="406" y="116" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="1276" y="116" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="696" y="174" width="58" height="58" fill="#0000C2"/>
+    <rect x="1566" y="174" width="58" height="58" fill="#0000C2"/>
+    <rect x="348" y="116" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="1218" y="116" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="348" y="58" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="1218" y="58" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="522" y="58" width="58" height="58" fill="#8330FF"/>
+    <rect x="1392" y="58" width="58" height="58" fill="#8330FF"/>
+    <rect x="812" y="232" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="1682" y="232" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="580" y="174" width="174" height="116" fill="url(#mosaic-wash)"/>
+    <rect x="1450" y="174" width="174" height="116" fill="url(#mosaic-wash)"/>
+    <rect x="580" y="174" width="174" height="116" fill="#0000C2" style="mix-blend-mode:lighten;opacity:0.5"/>
+    <rect x="1450" y="174" width="174" height="116" fill="#0000C2" style="mix-blend-mode:lighten;opacity:0.5"/>
+    <rect x="0" y="290" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="870" y="290" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="58" y="290" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="928" y="290" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="116" y="232" width="58" height="58" fill="#8330FF"/>
+    <rect x="986" y="232" width="58" height="58" fill="#8330FF"/>
+    <rect x="232" y="290" width="58" height="58" fill="#0000C2"/>
+    <rect x="1102" y="290" width="58" height="58" fill="#0000C2"/>
+    <rect x="464" y="290" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="1334" y="290" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="464" y="232" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1334" y="232" width="58" height="58" fill="#46ECA1"/>
+    <rect x="638" y="0" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1508" y="0" width="58" height="58" fill="#46ECA1"/>
+    <rect x="812" y="174" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1682" y="174" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1450" y="116" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1508" y="174" width="116" height="116" fill="#E7EAF2"/>
+    <rect x="1624" y="58" width="58" height="58" fill="#0000C2"/>
+    <rect x="1566" y="290" width="58" height="58" fill="#8330FF"/>
+    <rect x="1682" y="232" width="58" height="58" fill="#46ECA1"/>
+    <rect x="1392" y="232" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="1624" y="116" width="116" height="116" fill="url(#mosaic-logo)" style="mix-blend-mode:screen"/>
+    <rect x="1624" y="116" width="116" height="116" fill="#8330FF" style="mix-blend-mode:screen"/>
+    <rect x="1334" y="58" width="58" height="58" fill="#E7EAF2"/>
+    <rect x="1276" y="290" width="58" height="58" fill="#0000C2"/>
+    <rect x="1682" y="0" width="58" height="58" fill="url(#mosaic-dot)"/>
+    <rect x="1218" y="0" width="58" height="58" fill="#46ECA1"/>
+  </g>
+</svg>
+        </div>
+        <footer>
+          <section class="finance">
+            <ul class="container finance-row">
+              <li>
                 Shai Company
                 <a href="/">
-<img alt="Logo de Shai Company" class="brand-logo" height="46" src="/maintenance/images/logo.png" width="72"/>
-</a>
-</li>
-<li>
+                  <img
+                    class="brand-logo"
+                    src="/maintenance/images/logo.png"
+                    alt="Logo de Shai Company"
+                    width="157"
+                    height="100"
+                  />
+                </a>
+              </li>
+              <li>
                 Contact
                 <a href="mailto:contact@shaicompany.com">contact@shaicompany.com</a>
-</li>
-</ul>
-</section>
-<section class="credits">
-<div class="container">
-<span>© 2026 Shai Company ltd.</span>
-<div class="links">
-<a href="/privacy">Confidentialité</a>
-<a href="/cgu">CGU</a>
-<a href="/notianote/privacy">NotiaNote</a>
-<a href="/left-to-live/privacy">Left To Live</a>
-<a href="/love-map/privacy">Love Map</a>
-<a href="/1jour1fait/confidentialite">1 jour 1 fait</a>
-</div>
-</div>
-</section>
-</footer>
-</div>
+              </li>
+            </ul>
+          </section>
+          <section class="credits">
+            <div class="container credits-row">
+              <span>© 2026 Shai Company ltd.</span>
+              <nav class="links" aria-label="Pages légales">
+                <a href="/privacy">Confidentialité</a> <a href="/cgu">CGU</a> <a href="/notianote/privacy">NotiaNote</a> <a href="/left-to-live/privacy">Left To Live</a> <a href="/love-map/privacy">Love Map</a> <a href="/1jour1fait/confidentialite">1 jour 1 fait</a>
+              </nav>
+            </div>
+          </section>
+        </footer>
+      </div>
 </main>
 </body>
 </html>

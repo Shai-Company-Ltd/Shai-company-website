@@ -195,9 +195,12 @@ header a:focus-visible {
 .content-container { position: relative; }
 
 .container {
+  box-sizing: border-box;
+  width: 100%;
   padding: 10rem;
   max-width: var(--content-max-width);
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
   position: relative;
   z-index: 10;
 }
@@ -222,14 +225,58 @@ footer {
   position: relative;
   z-index: 1;
 }
-.finance > ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10rem;
-  list-style: none;
-  /* padding and margin come from .container (centered, same as credits/content) */
+/* Footer mosaic + finance + credits
+   Layout copied from Stadtpuls (centered .container, white band, credits bar).
+   Mosaic technique: SVG square grid (58px units, palette #8330FF / #0000C2 / #46ECA1 /
+   #E7EAF2 / navy dots), as on https://stadtpuls.com/ — no third-party photos. */
+.footer-mosaic {
+  position: relative;
+  z-index: 2;
+  line-height: 0;
+  pointer-events: none;
+  margin-top: -20rem;
+  margin-bottom: -1px;
 }
-.finance > ul > li {
+.footer-mosaic-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1740 / 348;
+}
+
+.finance {
+  background: var(--white);
+  position: relative;
+  z-index: 1;
+}
+footer .finance > ul.container,
+ul.container.finance-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10rem 14rem;
+  list-style: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 10rem 10rem 12rem;
+}
+@media screen and (min-width: 640px) {
+  footer .finance > ul.container,
+  ul.container.finance-row { padding: 10rem 12rem 12rem; }
+}
+@media screen and (min-width: 900px) {
+  footer .finance > ul.container,
+  ul.container.finance-row { padding: 12rem 14rem 14rem; }
+}
+@media screen and (min-width: 1024px) {
+  footer .finance > ul.container,
+  ul.container.finance-row { padding: 14rem 16rem 16rem; }
+}
+.finance > ul > li,
+.finance-row > li {
   display: flex;
   flex-direction: column;
   font-size: 3.5rem;
@@ -246,23 +293,54 @@ footer {
   display: block;
 }
 .finance a { color: var(--blue); }
+.finance a:hover { color: var(--purple); }
 
 .credits { background: var(--gray-50); }
-.credits .container {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+footer .credits > .container,
+.credits-row {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 6rem 10rem;
   color: var(--gray-500);
   font-size: 3.5rem;
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 4rem;
+}
+@media screen and (min-width: 640px) {
+  footer .credits > .container,
+  .credits-row { padding-left: 12rem; padding-right: 12rem; }
+}
+@media screen and (min-width: 900px) {
+  footer .credits > .container,
+  .credits-row { padding-left: 14rem; padding-right: 14rem; }
+}
+@media screen and (min-width: 1024px) {
+  footer .credits > .container,
+  .credits-row { padding-left: 16rem; padding-right: 16rem; }
+}
+@media screen and (max-width: 639px) {
+  footer .credits > .container,
+  .credits-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 .credits .links {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
-  gap: 4rem;
+  gap: 2rem 4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
+.credits .links li { display: inline; }
 .credits a { color: var(--gray-500); }
 .credits a:hover { color: var(--blue); }
 
@@ -383,16 +461,28 @@ header.legal-header .header-kicker {
   color: var(--purple);
 }
 
-.header-footnote .legal-footnote-links {
+.header-footnote .legal-footnote-links,
+p.legal-footnote-links {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
-  gap: 2rem 4rem;
+  align-items: baseline;
+  gap: 2rem 5rem;
   margin-top: 3rem;
+  margin-bottom: 0;
   list-style: none;
   padding: 0;
+  max-width: 100%;
 }
+p.legal-footnote-links a,
 .header-footnote .legal-footnote-links a {
+  display: inline;
+  white-space: nowrap;
   color: var(--white);
   text-decoration: underline;
   text-decoration-color: var(--green);
+}
+p.legal-footnote-links a:hover,
+.header-footnote .legal-footnote-links a:hover {
+  color: var(--green);
 }
