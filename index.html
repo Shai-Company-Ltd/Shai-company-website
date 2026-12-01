@@ -2,15 +2,24 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
+
     <title>Shai Company — Site en refonte</title>
     <meta
       name="description"
       content="Le site de Shai Company est en cours de reconstruction et n’est pas disponible pour le moment. Contact : contact@shaicompany.com."
     />
-    <meta name="theme-color" content="#8330ff" />
+    <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="https://shaicompany.com/" />
+
+    <meta itemprop="name" content="Shai Company — Site en refonte" />
+    <meta
+      itemprop="description"
+      content="Le site de Shai Company est en cours de reconstruction et n’est pas disponible pour le moment. Contact : contact@shaicompany.com."
+    />
+
     <meta property="og:title" content="Shai Company — Site en refonte" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
@@ -20,11 +29,33 @@
       content="Le site de Shai Company est en cours de reconstruction et n’est pas disponible pour le moment."
     />
     <meta property="og:site_name" content="Shai Company" />
-    <meta property="og:image" content="https://shaicompany.com/maintenance/images/og.jpg" />
+    <meta itemprop="image" content="https://shaicompany.com/maintenance/images/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://shaicompany.com/maintenance/images/og.jpg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/maintenance/images/favicons/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/maintenance/images/favicons/apple-touch-icon.png" />
+    <meta property="og:image" content="https://shaicompany.com/maintenance/images/og.jpg" />
+
+    <link
+      rel="apple-touch-icon"
+      href="/maintenance/images/favicons/apple-touch-icon.png"
+    />
+    <link
+      href="/maintenance/images/favicons/favicon.ico"
+      type="image/x-icon"
+      rel="shortcut icon"
+    />
+    <link
+      href="/maintenance/images/favicons/favicon.ico.png"
+      type="image/png"
+      rel="icon"
+    />
+    <link
+      href="/maintenance/images/favicons/favicon-32x32.png"
+      type="image/png"
+      rel="icon"
+    />
+
+    <link rel="manifest" href="/maintenance/manifest.json" />
+
     <link rel="stylesheet" href="/maintenance/vendor/css/preflight-2.2.17.css" />
     <link rel="stylesheet" href="/maintenance/styles.css" />
   </head>
@@ -39,14 +70,15 @@
             alt=""
             width="1920"
             height="1280"
+            aria-hidden="true"
           />
           <div class="header-hero-color" aria-hidden="true"></div>
-          <a href="/" class="header-logo">
+          <a href="/" title="Shai Company" class="header-logo">
             <img
               src="/maintenance/images/logo.png"
-              alt=""
-              width="72"
-              height="46"
+              alt="Logo de Shai Company"
+              width="157"
+              height="112"
             />
             <span>Shai Company</span>
           </a>
@@ -57,7 +89,9 @@
               Vous pouvez revenir un peu plus tard, ou nous écrire à
               <a href="mailto:contact@shaicompany.com">contact@shaicompany.com</a>.
             </p>
-            <p class="header-footnote">Les pages légales restent accessibles ci-dessous.</p>
+            <p class="header-footnote">
+              Les pages légales restent accessibles ci-dessous.
+            </p>
           </article>
         </section>
       </header>
@@ -67,13 +101,14 @@
             <ul class="container">
               <li>
                 Shai Company
-                <img
-                  class="brand-logo"
-                  src="/maintenance/images/logo.png"
-                  alt="Logo de Shai Company"
-                  width="72"
-                  height="46"
-                />
+                <a href="/">
+                  <img
+                    src="/maintenance/images/logo.png"
+                    alt="Logo de Shai Company"
+                    width="157"
+                    height="112"
+                  />
+                </a>
               </li>
               <li>
                 Contact
@@ -85,10 +120,9 @@
             <div class="container">
               <span>© 2026 Shai Company ltd.</span>
               <div class="links">
-                <a href="/privacy/">Confidentialité</a>
-                <a href="/cgu/">CGU</a>
-                <a href="/love-map/privacy">Love Map</a>
-                <a href="/1jour1fait/confidentialite">1 jour 1 fait</a>
+                <a href="/cgu">CGU</a>
+                <a href="/cgu">Mentions légales</a>
+                <a href="/privacy">Confidentialité</a>
               </div>
             </div>
           </section>

@@ -1,6 +1,6 @@
-/* Adaptation of the Stadtpuls maintenance-page layout
-   (Technologiestiftung Berlin, MIT License, 2022).
-   See NOTICE. Visual system kept; branding and copy are Shai Company's. */
+/* Mise en page d’après la page de maintenance Stadtpuls
+   (Technologiestiftung Berlin, licence MIT, 2022). Voir NOTICE.
+   Version noire : fond noir, texte blanc. Textes, logo et liens : Shai Company. */
 
 @font-face {
   font-family: 'Sora';
@@ -11,8 +11,30 @@
 }
 @font-face {
   font-family: 'Sora';
+  src: url('fonts/Sora-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
   src: url('fonts/Sora-Bold.woff2') format('woff2');
   font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('fonts/Sora-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SpaceGrotesk';
+  src: url('fonts/SpaceGrotesk-Light.woff2') format('woff2');
+  font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
@@ -25,34 +47,84 @@
 }
 @font-face {
   font-family: 'SpaceGrotesk';
+  src: url('fonts/SpaceGrotesk-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SpaceGrotesk';
   src: url('fonts/SpaceGrotesk-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
-
-:root {
-  --white: #f9fcfd;
-  --black: #100c53;
-  --blue: #0000c2;
-  --green: #46eca1;
-  --purple: #8330ff;
-  --gray-50: #f2f3f8;
-  --gray-100: #e7eaf2;
-  --gray-500: #787696;
-  --gray-700: #4a4878;
-  --content-max-width: 900px;
-  --hero-bg-color: var(--purple);
-  --font-body: 'Sora', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-headline: 'SpaceGrotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+@font-face {
+  font-family: 'SpaceGrotesk';
+  src: url('fonts/SpaceGrotesk[wght].woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SpaceMono';
+  src: url('fonts/SpaceMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-html { font-size: 4px; }
-body { font-size: 4rem; }
+/* VARIABLES — thème noir (mêmes noms que Stadtpuls) */
+:root {
+  --white: #f9fcfd;
+  --black: #000000;
+  --blue: #f9fcfd;
+  --green: #46eca1;
+  --purple: #e8e8e8;
+  --gray-50: #111111;
+  --gray-100: #1a1a1a;
+  --gray-200: #2a2a2a;
+  --gray-300: #3a3a3a;
+  --gray-400: #5a5a5a;
+  --gray-500: #a3a3a3;
+  --gray-600: #b4b4b4;
+  --gray-700: #d4d4d4;
+  --gray-800: #e5e5e5;
+  --gray-900: #f5f5f5;
+  --error: #ff568d;
+  --warning: #ffb756;
+
+  --font-body: 'Sora', 'ui-sans-serif', 'system-ui', '-apple-system',
+    'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial',
+    'Noto Sans', 'sans-serif';
+  --font-headline: 'SpaceGrotesk', 'ui-sans-serif', 'system-ui', '-apple-system',
+    'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial',
+    'Noto Sans', 'sans-serif';
+  --font-monospace: 'SpaceMono', monospace;
+
+  --xs: 20rem;
+  --sm: 24rem;
+  --md: 28rem;
+  --lg: 32rem;
+  --xl: 36rem;
+
+  --content-max-width: 900px;
+  --hero-bg-color: #000000;
+}
+
+/* BASE */
+html {
+  font-size: 4px;
+}
+
+body {
+  font-size: 4rem;
+}
 
 body,
 html {
-  background-color: var(--white);
+  background-color: var(--black);
+  color: var(--white);
   font-family: var(--font-body);
 }
 
@@ -65,36 +137,53 @@ main {
   grid-template-rows: 1fr auto;
 }
 
-a {
+html.no-scroll {
+  overflow: hidden;
+}
+
+/* RECURENT */
+a,
+.prose a {
   color: var(--blue);
   transition: color 200ms ease-out, opacity 200ms ease-out,
     text-decoration-color 200ms ease-out;
   text-decoration: underline;
   text-decoration-color: var(--green);
 }
-a:hover { color: var(--purple); }
-a:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--green);
+
+a:hover {
+  color: var(--green);
 }
 
-h1, h2, h3, h4, h5, h6 {
+a:focus-visible,
+a:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--black), 0 0 0 6px var(--green);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-headline);
 }
 
 .white-dot-pattern {
-  background-color: var(--white);
+  background-color: #0a0a0a;
   background-image: url('images/patterns/white.svg');
 }
+
 .black-dot-pattern {
   background-color: var(--black);
   background-image: url('images/patterns/black.svg');
 }
 
+/* HEADER */
 header {
   display: grid;
   align-items: center;
-  min-height: 100vh;
 }
 
 header > section {
@@ -107,18 +196,33 @@ header > section {
 }
 
 @media screen and (min-width: 640px) {
-  header > section { padding: 26rem 12rem 42rem; }
-}
-@media screen and (min-width: 900px) {
-  header > section { padding: 28rem 14rem 42rem; }
-}
-@media screen and (min-width: 1024px) {
-  header > section { padding: 30rem 16rem 42rem; }
+  header > section {
+    padding: 26rem 12rem 42rem;
+  }
 }
 
-header a { color: var(--white); }
-header a:hover { color: var(--green); text-decoration-color: var(--purple); }
-header a:focus-visible {
+@media screen and (min-width: 900px) {
+  header > section {
+    padding: 28rem 14rem 42rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  header > section {
+    padding: 30rem 16rem 42rem;
+  }
+}
+
+header a {
+  color: var(--white);
+}
+
+header a:hover {
+  color: var(--green);
+  text-decoration-color: var(--purple);
+}
+
+header a:focus {
   box-shadow: 0 0 0 3px var(--black), 0 0 0 6px var(--green);
 }
 
@@ -129,21 +233,34 @@ header a:focus-visible {
   gap: 4rem;
   font-size: 5rem;
   text-decoration: none;
+  font-style: italic;
   align-items: center;
   line-height: 100%;
-  font-family: var(--font-headline);
-  font-weight: 700;
-  color: var(--white);
 }
+
 .header-logo img {
   height: 14rem;
   width: auto;
-  max-width: 28rem;
+  max-width: 36rem;
   max-height: 14rem;
   object-fit: contain;
   display: block;
 }
-.header-logo:hover { color: var(--white); opacity: 0.75; }
+
+.header-logo > span {
+  opacity: 0.8;
+  transition: opacity 200ms ease-out, color 200ms ease-out;
+}
+
+.header-logo:hover > img {
+  opacity: 0.6;
+  transition: opacity 200ms ease-out;
+}
+
+.header-logo:hover > span {
+  opacity: 0.4;
+  color: var(--white);
+}
 
 .header-title {
   font-size: 8rem;
@@ -153,11 +270,13 @@ header a:focus-visible {
   margin-top: 8rem;
   position: relative;
 }
+
 .header-text {
   font-size: 5rem;
   line-height: 6rem;
   position: relative;
 }
+
 .header-footnote {
   font-size: 4rem;
   line-height: 6rem;
@@ -165,12 +284,16 @@ header a:focus-visible {
   margin-top: 3rem;
   opacity: 0.8;
 }
-.header-text a { color: var(--white); text-decoration-color: var(--green); }
-.header-text a:hover { color: var(--green); }
 
 @media screen and (min-width: 1024px) {
-  .header-title { font-size: 12rem; line-height: 14rem; }
-  .header-text { font-size: 6rem; line-height: 8rem; }
+  .header-title {
+    font-size: 12rem;
+    line-height: 14rem;
+  }
+  .header-text {
+    font-size: 6rem;
+    line-height: 8rem;
+  }
 }
 
 .header-hero-img,
@@ -184,6 +307,7 @@ header a:focus-visible {
   opacity: 0.4;
   z-index: 0;
 }
+
 .header-hero-color {
   background: var(--hero-bg-color);
   opacity: 0.8;
@@ -192,44 +316,60 @@ header a:focus-visible {
   z-index: 0;
 }
 
-.content-container { position: relative; }
+/* CONTENT */
+.content-container {
+  position: relative;
+}
 
+/* CONTAINERS */
 .container {
-  padding: 10rem;
+  padding: 10rem 10rem 10rem;
   max-width: var(--content-max-width);
   margin: 0 auto;
   position: relative;
   z-index: 10;
 }
+
 @media screen and (min-width: 640px) {
-  .container { padding: 10rem 12rem; }
-}
-@media screen and (min-width: 900px) {
-  .container { padding: 12rem 14rem; }
-}
-@media screen and (min-width: 1024px) {
-  .container { padding: 14rem 16rem; }
+  .container {
+    padding: 10rem 12rem;
+  }
 }
 
+@media screen and (min-width: 900px) {
+  .container {
+    padding: 12rem 14rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .container {
+    padding: 14rem 16rem;
+  }
+}
+
+/* FOOTER */
 footer {
   position: relative;
   font-size: 3.5rem;
   line-height: 4rem;
 }
 
+/* FINANCE */
 .finance {
-  background: var(--white);
+  background: var(--black);
   position: relative;
   z-index: 1;
 }
+
 .finance > ul {
   display: flex;
   flex-wrap: wrap;
   gap: 10rem;
   list-style: none;
   margin: 0;
-  padding: 0;
 }
+
 .finance > ul > li {
   display: flex;
   flex-direction: column;
@@ -237,17 +377,29 @@ footer {
   color: var(--gray-700);
   gap: 4rem;
 }
-.finance img,
-.finance .brand-logo {
+
+.finance > ul > li img {
   height: 10rem;
   width: auto;
-  max-width: 80rem;
+  max-width: 48rem;
   max-height: 10rem;
   object-fit: contain;
+  display: block;
 }
-.finance a { color: var(--blue); }
 
-.credits { background: var(--gray-50); }
+.finance a {
+  color: var(--white);
+}
+
+.finance a:hover {
+  color: var(--green);
+}
+
+/* CREDITS */
+.credits {
+  background: var(--gray-50);
+}
+
 .credits .container {
   padding-top: 6rem;
   padding-bottom: 6rem;
@@ -258,13 +410,20 @@ footer {
   justify-content: space-between;
   gap: 4rem;
 }
+
 .credits .links {
   display: flex;
   flex-wrap: wrap;
   gap: 4rem;
 }
-.credits a { color: var(--gray-500); }
-.credits a:hover { color: var(--blue); }
+
+.credits a {
+  color: var(--gray-500);
+}
+
+.credits a:hover {
+  color: var(--white);
+}
 
 .skip {
   position: absolute;
@@ -276,4 +435,7 @@ footer {
   z-index: 20;
   font-size: 4rem;
 }
-.skip:focus { top: 16px; }
+
+.skip:focus {
+  top: 16px;
+}
