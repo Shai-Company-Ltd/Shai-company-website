@@ -30,7 +30,7 @@ const treeItem = (id: string, depth: number): string => {
   const kids = childrenOf(id);
   const logo = logoOf(id);
   const label = depth === 0
-    ? `<span class="node-kind">${esc(entities.holding.kind)}</span><span class="node-name">${esc(nameOf(id))}</span>`
+    ? `<span class="node-name">${esc(nameOf(id))}</span>`
     : `${logo ? `<img src="${logo}" alt="" loading="lazy">` : ""}<span class="node-name">${esc(nameOf(id))}</span>`;
   const cls = depth === 0 ? "node--root" : depth === 1 ? "node--mid" : "node--app" + (kids.length ? " node--group" : "");
   return `<div class="item d${depth}"><div class="slot"><button class="node ${cls}" type="button" data-node="${id}">${label}</button></div>${
