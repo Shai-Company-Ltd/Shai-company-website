@@ -97,40 +97,6 @@ export const apps: readonly AppEntry[] = [
     hrefLabel: "probagoal.com",
     entity: "ndf",
   },
-  {
-    id: "love-map",
-    name: "Love Map",
-    logo: "/apps/love-map.png",
-    tint: "#e05cf0",
-    // mémoire de projet, shai.biz (« En cours »)
-    line: "Une carte privée de souvenirs, partagée entre amis",
-    detail: "Lieux, notes, photos et groupes.",
-    status: "En cours",
-    entity: "ndf",
-  },
-  {
-    id: "1jour1fait",
-    name: "1 jour 1 fait",
-    logo: "/apps/1jour1fait.png",
-    tint: "#f2b233",
-    // dépôt 1jour1fait, legal/1jour1fait
-    line: "Un fait de culture générale par jour",
-    detail: "Application mobile avec quiz, favoris et archives.",
-    status: "Mobile",
-    entity: "ndf",
-  },
-  {
-    id: "autotracker",
-    name: "AutoTracker",
-    tint: "#9aa3ff",
-    // autotracker.fr
-    line: "Le rapport d’historique d’un véhicule",
-    detail: "Dans la même famille que Fuel Tracker.",
-    status: "Arrive bientôt",
-    href: "https://autotracker.fr",
-    hrefLabel: "autotracker.fr",
-    entity: "ndf",
-  },
 ];
 
 export type Entity = {
@@ -179,6 +145,4 @@ export const siteLegal = [
 export const appLegal = [
   { name: "NotiaNote", links: [{ href: "/notianote/privacy", label: "Confidentialité" }, { href: "/notianote/cgu", label: "CGU" }] },
   { name: "Left to Live", links: [{ href: "/left-to-live/privacy", label: "Confidentialité" }, { href: "/left-to-live/cgu", label: "CGU" }] },
-  { name: "Love Map", links: [{ href: "/love-map/privacy", label: "Confidentialité" }, { href: "/love-map/cgu", label: "CGU" }] },
-  { name: "1 jour 1 fait", links: [{ href: "/1jour1fait/confidentialite", label: "Confidentialité" }, { href: "/1jour1fait/privacy", label: "Privacy" }] },
 ] as const;

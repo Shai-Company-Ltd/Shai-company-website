@@ -25,17 +25,12 @@ export function ditherLogo(canvas: HTMLCanvasElement, src: string, ink = "#5a32e
   let p = 0;
   let target = 0;
   let raf = 0;
-  const inkRGB = hexToRgb(ink);
+  const inkRGB = hexToRgb(src.includes("bitixe") ? "#0167f8" : ink);
 
   const img = new Image();
   img.decoding = "async";
   img.onload = () => {
-    const off = document.createElement("canvas");
-    off.width = N;
-    off.height = N;
-    const o = off.getContext("2d")!;
-    o.drawImage(img, 0, 0, N, N);
-    px = o.getImageData(0, 0, N, N).data;
+    px = sample(img, N);
     draw();
   };
   img.src = src;
@@ -82,6 +77,40 @@ export function ditherLogo(canvas: HTMLCanvasElement, src: string, ink = "#5a32e
       raf = requestAnimationFrame(step);
     },
   };
+}
+
+/**
+ * Échantillonne le logo sur la grille. On garde la couverture de chaque case
+ * (moyenne de l'alpha) et, pour les traits fins comme la bougie de Bitixe,
+ * l'alpha maximal : un trait fin reste visible au lieu de disparaître.
+ */
+function sample(img: HTMLImageElement, N: number): Uint8ClampedArray {
+  const S = 4;
+  const off = document.createElement("canvas");
+  off.width = N * S;
+  off.height = N * S;
+  const o = off.getContext("2d")!;
+  o.imageSmoothingQuality = "high";
+  // Cadrage sur un carré : le SVG garde ses proportions
+  const iw = img.naturalWidth || 1, ih = img.naturalHeight || 1;
+  const k = Math.min((N * S) / iw, (N * S) / ih);
+  o.drawImage(img, (N * S - iw * k) / 2, (N * S - ih * k) / 2, iw * k, ih * k);
+  const src = o.getImageData(0, 0, N * S, N * S).data;
+  const out = new Uint8ClampedArray(N * N * 4);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    let a = 0, am = 0, r = 0, g = 0, b = 0, wsum = 0;
+    for (let sy = 0; sy < S; sy++) for (let sx = 0; sx < S; sx++) {
+      const i = ((y * S + sy) * N * S + x * S + sx) * 4;
+      const al = src[i + 3] / 255;
+      a += al; am = Math.max(am, al);
+      r += src[i] * al; g += src[i + 1] * al; b += src[i + 2] * al; wsum += al;
+    }
+    const j = (y * N + x) * 4;
+    const avg = a / (S * S);
+    out[j + 3] = Math.round(255 * (avg + (am - avg) * 0.55));
+    if (wsum > 0) { out[j] = r / wsum; out[j + 1] = g / wsum; out[j + 2] = b / wsum; }
+  }
+  return out;
 }
 
 function hexToRgb(h: string): [number, number, number] {

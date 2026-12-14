@@ -18,7 +18,7 @@ const chain = (id: string) => {
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-/** Schéma en cartes alignées, reliées par des traits droits à angle droit. */
+/** Schéma façon v2 : libellés, logos et lignes courbes, sans point mobile. */
 export function mountHolding(tree: HTMLElement) {
   const svg = tree.querySelector<SVGSVGElement>(".tree-lines")!;
   const panel = tree.querySelector<HTMLElement>("[data-panel]")!;
@@ -44,11 +44,13 @@ export function mountHolding(tree: HTMLElement) {
       const a = R(nodes.get(pid)!), b = R(el);
       let d: string;
       if (wide) {
-        const mx = Math.round((a.r + b.l) / 2) + 0.5;
-        d = `M${Math.round(a.r)},${Math.round(a.cy) + 0.5} H${mx} V${Math.round(b.cy) + 0.5} H${Math.round(b.l)}`;
+        const x1 = a.r + 12, y1 = a.cy, x2 = b.l - 12, y2 = b.cy;
+        const mx = (x1 + x2) / 2;
+        d = Math.abs(y1 - y2) < 1 ? `M${x1},${y1} H${x2}` : `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
       } else {
-        const sx = Math.round(a.l) + 16.5;
-        d = `M${sx},${Math.round(a.b)} V${Math.round(b.cy) + 0.5} H${Math.round(b.l)}`;
+        const sx = a.l + 10, sy = a.b + 8;
+        const x2 = b.l - 10, y2 = b.cy;
+        d = `M${sx},${sy} V${y2 - 10} Q${sx},${y2} ${sx + 10},${y2} H${x2}`;
       }
       const p = document.createElementNS(SVGNS, "path");
       p.setAttribute("d", d);
