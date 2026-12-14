@@ -3,15 +3,10 @@ import "@fontsource-variable/geist-mono";
 import "./style.css";
 import { apps, entities, childrenOf, contactEmail, siteLegal, appLegal, type AppEntry } from "./content";
 import { mountHero } from "./hero";
-import { ditherLogo } from "./dither-logo";
 import { mountHolding } from "./holding";
-import { mountShowcase } from "./showcase";
 import { paintBand, paintDome } from "./contact-dither";
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-
-const appMark = (a: AppEntry) =>
-  `<span class="mark"><canvas aria-hidden="true"></canvas><img src="${a.logo}" alt="" loading="lazy" decoding="async"></span>`;
 
 // Sites publics (réponse 200 vérifiée le 14 décembre 2026)
 const footerApps = [
@@ -37,8 +32,57 @@ const treeItem = (id: string, depth: number): string => {
     kids.length ? `<div class="kids">${kids.map((k) => treeItem(k, depth + 1)).join("")}</div>` : ""}</div>`;
 };
 
-const ctaHtml = (a: AppEntry) =>
-  a.ctas.map((c, i) => `<a class="btn btn--sm${i ? " btn--ghost" : ""}" href="${c.href}" target="_blank" rel="noopener">${esc(c.label)}<span aria-hidden="true"> ↗</span></a>`).join("");
+
+const hostOf = (href: string) => new URL(href).hostname.replace(/^www\./, "");
+
+/** Domaine affiché : le site propre de l’app si un lien y mène, sinon le premier lien vérifié. */
+const domainCta = (a: AppEntry) => a.ctas.find((c) => !hostOf(c.href).includes("apple.com")) ?? a.ctas[0];
+
+const ext = `target="_blank" rel="noopener"`;
+
+const pfRow = (a: AppEntry, sub: boolean) => {
+  const d = domainCta(a);
+  return `<li class="pf-row${sub ? " pf-row--sub" : ""}">
+      ${sub ? "" : `<img class="pf-logo" src="${a.logo}" alt="" loading="lazy" decoding="async">`}
+      <div class="pf-main">
+        <h4><a href="${d.href}" ${ext}>${esc(a.name)}</a></h4>
+        <p class="pf-line">${esc(a.line)}</p>
+        <p class="pf-detail">${esc(a.detail)}</p>
+      </div>
+      <p class="pf-status">${esc(a.status)}</p>
+      <div class="pf-links">
+${hostOf(d.href).includes("apple.com") ? "" : `<a class="pf-domain" href="${d.href}" ${ext}>${esc(hostOf(d.href))}</a>`}
+        <p class="pf-ctas">${a.ctas.map((c) => `<a href="${c.href}" ${ext}>${esc(c.label)}<span aria-hidden="true"> ↗</span></a>`).join("")}</p>
+      </div>
+    </li>`;
+};
+
+const nn = entities.notianote;
+const nnKids = apps.filter((a) => a.parent === "notianote");
+const nnGroup = `<li class="pf-group">
+      <div class="pf-row pf-row--head">
+        <img class="pf-logo" src="${nn.logo}" alt="" loading="lazy" decoding="async">
+        <div class="pf-main">
+          <h4>${esc(nn.name)}</h4>
+          <p class="pf-line">${esc(nn.facts[0])}</p>
+        </div>
+      </div>
+      <ul class="pf-sub">${nnKids.map((a) => pfRow(a, true)).join("")}</ul>
+    </li>`;
+
+const pfEntity = (id: "sas" | "ndf") => {
+  const e = entities[id];
+  const items = id === "sas"
+    ? nnGroup + apps.filter((a) => a.parent === "sas").map((a) => pfRow(a, false)).join("")
+    : apps.filter((a) => a.parent === "ndf").map((a) => pfRow(a, false)).join("");
+  return `<div class="pf-entity">
+      <header class="pf-entity-head">
+        <h3>${esc(e.name)}</h3>
+        ${id === "ndf" ? `<p>${esc(e.kind)}</p>` : ""}
+      </header>
+      <ul class="pf-list">${items}</ul>
+    </div>`;
+};
 
 const html = `
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -74,29 +118,13 @@ const html = `
   </section>
 
   <section class="apps" id="apps" aria-labelledby="apps-title">
-    <div class="section-head section-head--apps">
-      <div>
-        <p class="eyebrow">02 · Applications</p>
-        <h2 id="apps-title">Les applications</h2>
-      </div>
-      <div class="apps-ctrl">
-        <span class="progress" aria-hidden="true"><span data-progress></span></span>
-        <button class="arrow" type="button" data-prev aria-label="Application précédente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="arrow" type="button" data-next aria-label="Application suivante"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
+    <div class="section-head">
+      <p class="eyebrow">02 · Portefeuille</p>
+      <h2 id="apps-title">Les applications du groupe</h2>
     </div>
-    <div class="track" data-track tabindex="0" role="region" aria-label="Applications de Shai Company">
-      ${apps.map((a, i) => `
-        <article class="app" data-app="${a.id}" style="--tint:${a.tint}">
-          <div class="app-visual">${appMark(a)}</div>
-          <div class="app-body">
-            <p class="app-index">${String(i + 1).padStart(2, "0")} · ${esc(a.status)}</p>
-            <h3>${esc(a.name)}</h3>
-            <p class="app-line">${esc(a.line)}</p>
-            <p class="app-detail">${esc(a.detail)}</p>
-          </div>
-          <div class="app-actions">${ctaHtml(a)}</div>
-        </article>`).join("")}
+    <div class="portfolio">
+      ${pfEntity("sas")}
+      ${pfEntity("ndf")}
     </div>
   </section>
 
@@ -136,18 +164,7 @@ let hero = null;
 try { hero = mountHero(heroCanvas, "/brand/shai-s-core.png", "/brand/shai-s-body.png"); } catch (e) { console.warn(e); }
 if (!hero) root.querySelector(".hero")!.classList.add("is-static");
 
-// Logos tramés des apps : la couleur arrive quand l'app est au centre ou survolée
-root.querySelectorAll<HTMLElement>(".app").forEach((el) => {
-  const a = apps.find((x) => x.id === el.dataset.app)!;
-  const c = el.querySelector("canvas");
-  if (!c || !a.logo) return;
-  const d = ditherLogo(c, a.logo);
-  el.addEventListener("app:active", () => d.setActive(true));
-  el.addEventListener("app:inactive", () => d.setActive(false));
-});
-
 mountHolding(root.querySelector<HTMLElement>("[data-tree]")!);
-mountShowcase(root.querySelector<HTMLElement>(".apps")!);
 paintBand(root.querySelector<HTMLCanvasElement>(".footer-band")!);
 paintDome(root.querySelector<HTMLCanvasElement>(".contact-dome")!);
 
@@ -155,7 +172,7 @@ paintDome(root.querySelector<HTMLCanvasElement>(".contact-dome")!);
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
 }, { threshold: 0.2 });
-root.querySelectorAll(".section-head, .tree, .contact-inner").forEach((el) => io.observe(el));
+root.querySelectorAll(".section-head, .tree, .portfolio, .contact-inner").forEach((el) => io.observe(el));
 
 // Le nom en haut disparaît dès qu'on descend
 const brand = root.querySelector<HTMLElement>("[data-brand]")!;
