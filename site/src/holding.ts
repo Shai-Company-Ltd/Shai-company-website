@@ -1,13 +1,6 @@
-import { apps, entities } from "./content";
+import { apps, entities, parentOf } from "./content";
 
 const SVGNS = "http://www.w3.org/2000/svg";
-
-const parentOf = (id: string): string | null => {
-  if (id === "holding") return null;
-  if (id === "sas" || id === "ndf") return "holding";
-  const a = apps.find((x) => x.id === id);
-  return a ? a.entity : null;
-};
 
 const chain = (id: string) => {
   const out: string[] = [];
@@ -32,7 +25,7 @@ export function mountHolding(tree: HTMLElement) {
     svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
     svg.replaceChildren();
     paths.clear();
-    const wide = box.width >= 900;
+    const wide = matchMedia("(min-width: 1020px)").matches;
     const R = (el: HTMLElement) => {
       const r = el.getBoundingClientRect();
       return { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top, cy: r.top + r.height / 2 - box.top };
@@ -48,7 +41,7 @@ export function mountHolding(tree: HTMLElement) {
         const mx = (x1 + x2) / 2;
         d = Math.abs(y1 - y2) < 1 ? `M${x1},${y1} H${x2}` : `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
       } else {
-        const sx = a.l + 10, sy = a.b + 8;
+        const sx = a.l + 10, sy = a.b + 6;
         const x2 = b.l - 10, y2 = b.cy;
         d = `M${sx},${sy} V${y2 - 10} Q${sx},${y2} ${sx + 10},${y2} H${x2}`;
       }
@@ -85,14 +78,15 @@ export function mountHolding(tree: HTMLElement) {
     const app = apps.find((a) => a.id === id);
     const trail = chain(id).map((n) => (entities as Record<string, { name: string }>)[n]?.name ?? apps.find((a) => a.id === n)?.name ?? n);
     let body = "";
+    const links = (cs: { label: string; href: string }[]) =>
+      cs.length ? `<p class="panel-links">${cs.map((c) => `<a class="link" href="${c.href}" target="_blank" rel="noopener">${esc(c.label)} ↗</a>`).join("")}</p>` : "";
     if (ent) {
-      const kids = id === "holding" ? "" : "";
+      const kids = (id === "notianote" ? apps.filter((a) => a.parent === "notianote") : []).map((a) => ({ label: a.short ?? a.name, href: a.ctas[0].href }));
       body = `<p class="panel-kind">${esc(ent.kind)}</p><h3>${esc(ent.name)}</h3>
-        <ul>${ent.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>${kids}`;
+        <ul>${ent.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>${links(kids)}`;
     } else if (app) {
       body = `<p class="panel-kind">${esc(app.status)}</p><h3>${esc(app.name)}</h3>
-        <ul><li>${esc(app.line)}</li><li>${esc(app.detail)}</li></ul>
-        ${app.href ? `<a class="link" href="${app.href}" target="_blank" rel="noopener">${esc(app.hrefLabel ?? "")} ↗</a>` : ""}`;
+        <ul><li>${esc(app.line)}</li><li>${esc(app.detail)}</li></ul>${links(app.ctas)}`;
     }
     panel.innerHTML = `${trail.length > 1 ? `<p class="panel-trail">${trail.map(esc).join(" <span>/</span> ")}</p>` : ""}${body}`;
   }

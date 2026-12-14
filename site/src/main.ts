@@ -1,7 +1,7 @@
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "./style.css";
-import { apps, entities, contactEmail, siteLegal, appLegal, type AppEntry } from "./content";
+import { apps, entities, childrenOf, contactEmail, siteLegal, appLegal, type AppEntry } from "./content";
 import { mountHero } from "./hero";
 import { ditherLogo } from "./dither-logo";
 import { mountHolding } from "./holding";
@@ -13,7 +13,32 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const appMark = (a: AppEntry) =>
   `<span class="mark"><canvas aria-hidden="true"></canvas><img src="${a.logo}" alt="" loading="lazy" decoding="async"></span>`;
 
-const appSites = apps.filter((a) => a.href);
+// Sites publics (réponse 200 vérifiée le 14 décembre 2026)
+const footerApps = [
+  { name: "NotiaNote", href: "https://notianote.fr" },
+  { name: "Left to Live", href: "https://apps.apple.com/fr/app/left-to-live/id6793693539" },
+  { name: "Bitixe", href: "https://bitixe.com" },
+  { name: "Fuel Tracker", href: "https://fueltracker.fr" },
+  { name: "ProbaGoal", href: "https://probagoal.com" },
+];
+
+const logoOf = (id: string) => apps.find((a) => a.id === id)?.logo ?? (entities as Record<string, { logo?: string }>)[id]?.logo;
+const nameOf = (id: string) => apps.find((a) => a.id === id)?.short ?? apps.find((a) => a.id === id)?.name ?? (entities as Record<string, { name: string }>)[id].name;
+
+/** Un nœud du schéma et, à sa droite, la colonne de ses enfants (récursif). */
+const treeItem = (id: string, depth: number): string => {
+  const kids = childrenOf(id);
+  const logo = logoOf(id);
+  const label = depth === 0
+    ? `<span class="node-kind">${esc(entities.holding.kind)}</span><span class="node-name">${esc(nameOf(id))}</span>`
+    : `${logo ? `<img src="${logo}" alt="" loading="lazy">` : ""}<span class="node-name">${esc(nameOf(id))}</span>`;
+  const cls = depth === 0 ? "node--root" : depth === 1 ? "node--mid" : "node--app" + (kids.length ? " node--group" : "");
+  return `<div class="item d${depth}"><div class="slot"><button class="node ${cls}" type="button" data-node="${id}">${label}</button></div>${
+    kids.length ? `<div class="kids">${kids.map((k) => treeItem(k, depth + 1)).join("")}</div>` : ""}</div>`;
+};
+
+const ctaHtml = (a: AppEntry) =>
+  a.ctas.map((c, i) => `<a class="btn btn--sm${i ? " btn--ghost" : ""}" href="${c.href}" target="_blank" rel="noopener">${esc(c.label)}<span aria-hidden="true"> ↗</span></a>`).join("");
 
 const html = `
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -27,36 +52,23 @@ const html = `
     <div class="hero-fallback" aria-hidden="true"></div>
     <div class="hero-text">
       <h1>Shai Company</h1>
-      <p class="lede">Le groupe de Shaï Chomette-Dugat, qui conçoit des applications de la vie scolaire au trading crypto.</p>
+      <p class="lede">Des applications du quotidien, de la vie scolaire au trading crypto, conçues et éditées depuis la France.</p>
       <div class="actions">
         <a class="btn" href="#apps">Voir les applications</a>
-        <a class="link" href="#structure">Comment le groupe est organisé</a>
+        <a class="link" href="#structure">Voir l’organisation</a>
       </div>
     </div>
   </section>
 
   <section class="structure" id="structure" aria-labelledby="structure-title">
     <div class="section-head">
-      <p class="eyebrow"><span class="moon"></span>Structure</p>
-      <h2 id="structure-title">Le groupe</h2>
-      <p class="section-sub">Survolez ou touchez un élément pour voir son rattachement.</p>
+      <p class="eyebrow">01 · Organisation</p>
+      <h2 id="structure-title">Organisation du groupe</h2>
+      <p class="section-sub">Sélectionnez un élément pour voir son rattachement.</p>
     </div>
     <div class="tree" data-tree>
       <svg class="tree-lines" aria-hidden="true"></svg>
-      <div class="col col--root">
-        <button class="node node--root" type="button" data-node="holding"><span class="node-kind">${esc(entities.holding.kind)}</span><span class="node-name">${esc(entities.holding.name)}</span></button>
-      </div>
-      <div class="col col--branches">
-        ${(["sas", "ndf"] as const).map((id) => `
-        <div class="branch" data-group="${id}">
-          <button class="node node--mid" type="button" data-node="${id}"><span class="node-name">${esc(entities[id].name)}</span></button>
-          <div class="leaves">${apps.filter((a) => a.entity === id).map((a) => `
-            <button class="node node--app" type="button" data-node="${a.id}">
-              ${a.logo ? `<img src="${a.logo}" alt="" loading="lazy">` : ""}<span class="node-name">${esc(a.name)}</span>
-            </button>`).join("")}
-          </div>
-        </div>`).join("")}
-      </div>
+      <div class="tree-body">${treeItem("holding", 0)}</div>
       <aside class="tree-panel" aria-live="polite" data-panel></aside>
     </div>
   </section>
@@ -64,7 +76,7 @@ const html = `
   <section class="apps" id="apps" aria-labelledby="apps-title">
     <div class="section-head section-head--apps">
       <div>
-        <p class="eyebrow"><span class="moon"></span>Applications</p>
+        <p class="eyebrow">02 · Applications</p>
         <h2 id="apps-title">Les applications</h2>
       </div>
       <div class="apps-ctrl">
@@ -82,8 +94,8 @@ const html = `
             <h3>${esc(a.name)}</h3>
             <p class="app-line">${esc(a.line)}</p>
             <p class="app-detail">${esc(a.detail)}</p>
-            ${a.href ? `<a class="link" href="${a.href}" target="_blank" rel="noopener">${esc(a.hrefLabel ?? a.href)}<span aria-hidden="true"> ↗</span></a>` : `<span class="app-nolink">Adresse publique à venir</span>`}
           </div>
+          <div class="app-actions">${ctaHtml(a)}</div>
         </article>`).join("")}
     </div>
   </section>
@@ -91,8 +103,8 @@ const html = `
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <canvas class="contact-dome" aria-hidden="true"></canvas>
     <div class="contact-inner">
-      <p class="eyebrow"><span class="moon"></span>Contact</p>
-      <h2 id="contact-title">Une question sur une app ou sur le groupe</h2>
+      <p class="eyebrow">03 · Contact</p>
+      <h2 id="contact-title">Une question sur une application ou sur le groupe</h2>
       <a class="mail" href="mailto:${contactEmail}">${contactEmail}</a>
     </div>
   </section>
@@ -108,7 +120,7 @@ const html = `
     </div>
     <nav class="footer-cols" aria-label="Liens du pied de page">
       <div><p>Shai Company</p>${siteLegal.map((l) => `<a href="${l.href}">${l.label}</a>`).join("")}</div>
-      <div><p>Applications</p>${appSites.map((a) => `<a href="${a.href}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join("")}</div>
+      <div><p>Applications</p>${footerApps.map((a) => `<a href="${a.href}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join("")}</div>
       <div class="footer-legal"><p>Mentions par application</p>${appLegal.map((g) => `<div class="legal-row"><span>${esc(g.name)}</span><span>${g.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join("")}</span></div>`).join("")}</div>
     </nav>
   </div>

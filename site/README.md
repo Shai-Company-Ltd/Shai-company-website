@@ -1,16 +1,16 @@
 # Shai Company — site vitrine (local)
 
-Présentation interactive de Shai Company : la holding, la société française et les applications du groupe. Le site tourne en local et ne remplace ni la page de maintenance, ni les pages légales, ni `app-ads.txt`, ni `deploy/`.
+Présentation de Shai Company : la holding, la société française et les applications du groupe. Le site tourne en local et ne remplace ni la page de maintenance, ni les pages légales, ni `app-ads.txt`, ni `deploy/`.
 
 ## Direction
 
-- Palette tirée du logo S : nuit bleu marine, indigo, violet `#8330FF`, magenta, lilas clair.
-- Haut de page en WebGL : le S et une grande orbite tramés (Bayer 8×8) dans ces six couleurs. Le pointeur éclaire et déforme la trame, le logo se forme au chargement et se dissout au défilement.
-- Structure : schéma holding → SAS → apps. Survol ou toucher d’un nœud : le chemin s’allume, la « lune » de l’orbite le parcourt, le panneau affiche les faits et leur source.
-- Applications : rangée pleine largeur épinglée (défilement vertical ou glisser). Chaque logo est tramé en lilas et passe en couleur quand l’app est au centre ou survolée. Sur mobile, défilement horizontal natif.
-- `prefers-reduced-motion` : trame figée, pas d’épinglage, pas d’animations d’entrée.
+- Palette tirée du logo S : bleu nuit, indigo, violet `#8330FF`, magenta, lilas clair. Fond blanc, une seule typographie (Geist), grille de 4 px.
+- La trame (Bayer 8×8) sert d’accent : logo du haut de page, logos des apps (trame puis couleur), dôme du contact, bande de pixels du pied de page. Le reste est sobre.
+- Organisation : schéma Shai Company → Shai Company France SAS → NotiaNote (App, IA, Éducation), Left to Live, Bitixe ; NDF → Fuel Tracker, ProbaGoal. Chaque niveau a une largeur fixe, les parents sont centrés sur leurs enfants. Sur mobile, le schéma devient une liste indentée.
+- Applications : rangée horizontale native (glisser, flèches, clavier), un bouton par destination vérifiée (App Store, version web, site).
+- `prefers-reduced-motion` : animations d’entrée et lignes animées désactivées.
 
-Les sources de chaque fait sont en commentaire dans `src/content.ts`. Les logos des apps sont dans `public/apps/` (fonds transparents).
+Les sources de chaque fait sont en commentaire dans `src/content.ts`. Seuls les liens qui répondent en 200 (vérifiés le 14 décembre 2026) sont proposés ; les pages Google Play de NotiaNote (404) et de Fuel Tracker (non publique) ne le sont pas.
 
 ## Lancer
 
