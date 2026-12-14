@@ -1,7 +1,8 @@
 /**
- * Fond du haut de page en WebGL : le S de Shai Company et une grande orbite,
- * tramés par une matrice de Bayer 8×8 dans la palette du logo.
- * Le pointeur éclaire et déforme la trame, le défilement la dissout.
+ * Haut de page en WebGL, sur fond blanc : le logo S de Shai Company, tramé
+ * par une matrice de Bayer 8×8 dans les couleurs du logo. Une seule orbite,
+ * celle du logo ; deux lunes la parcourent, devant ou derrière le S.
+ * Le pointeur éclaire la trame, le défilement la dissout.
  */
 
 const VERT = `
@@ -19,7 +20,12 @@ uniform float uForm;
 uniform float uScroll;
 uniform float uWide;
 uniform sampler2D uLogo;
+uniform sampler2D uBody;
 uniform float uLogoAspect;
+
+const float TH = -0.34383;
+const vec2 OC = vec2(496.0, 331.0);
+const vec2 OAB = vec2(410.0, 68.0);
 
 float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
 float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
@@ -37,27 +43,43 @@ float fbm(vec2 p) {
   return v;
 }
 
-float ellipseLine(vec2 q, vec2 ab, float w) {
-  float d = abs(length(q / ab) - 1.0) * min(ab.x, ab.y);
-  return smoothstep(w, 0.0, d);
-}
-
 vec3 nearest(vec3 c) {
-  vec3 P[6];
-  P[0] = vec3(0.027, 0.020, 0.090);
-  P[1] = vec3(0.078, 0.059, 0.329);
-  P[2] = vec3(0.235, 0.200, 0.900);
-  P[3] = vec3(0.514, 0.188, 1.000);
-  P[4] = vec3(0.890, 0.310, 0.860);
-  P[5] = vec3(0.945, 0.929, 1.000);
+  vec3 P[9];
+  P[0] = vec3(1.000, 1.000, 1.000);
+  P[1] = vec3(0.937, 0.914, 1.000);
+  P[2] = vec3(0.827, 0.769, 1.000);
+  P[3] = vec3(0.663, 0.545, 1.000);
+  P[4] = vec3(0.514, 0.188, 1.000);
+  P[5] = vec3(0.290, 0.188, 0.878);
+  P[6] = vec3(0.063, 0.047, 0.325);
+  P[7] = vec3(0.890, 0.310, 0.860);
+  P[8] = vec3(0.969, 0.651, 0.941);
   vec3 best = P[0];
   float bd = 1e9;
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < 9; i++) {
     vec3 d = c - P[i];
     float dd = dot(d, d);
     if (dd < bd) { bd = dd; best = P[i]; }
   }
   return best;
+}
+
+// Une lune : sphère éclairée en haut à gauche, posée sur l'orbite du logo
+vec4 moon(vec2 px, float ang, float R) {
+  vec2 local = vec2(OAB.x * cos(ang), OAB.y * sin(ang));
+  mat2 rot = mat2(cos(TH), sin(TH), -sin(TH), cos(TH));
+  vec2 m = OC + rot * local;
+  vec2 d = (px - m) / R;
+  float r2 = dot(d, d);
+  float cov = smoothstep(1.0, 0.9, r2);
+  float z = sqrt(max(0.0, 1.0 - r2));
+  vec3 n = vec3(d.x, -d.y, z);
+  vec3 L = normalize(vec3(-0.5, 0.6, 0.7));
+  float diff = clamp(dot(n, L), 0.0, 1.0);
+  vec3 col = mix(vec3(0.10, 0.06, 0.50), vec3(0.55, 0.22, 1.0), diff);
+  col += vec3(0.90, 0.30, 0.86) * pow(1.0 - z, 3.0) * 0.55;
+  col += vec3(1.0) * pow(clamp(dot(normalize(vec3(-0.3, 0.4, 1.0)), n), 0.0, 1.0), 40.0) * 0.9;
+  return vec4(col, cov);
 }
 
 void main() {
@@ -66,60 +88,59 @@ void main() {
   vec2 p = (frag - 0.5 * uRes) / m;
   vec2 mouse = (uMouse - 0.5 * uRes) / m;
   float t = uTime;
+  bool wide = uWide > 0.5;
 
   float md = length(p - mouse);
-  float lamp = exp(-md * md * 14.0) * uMouseOn;
+  float lamp = exp(-md * md * 16.0) * uMouseOn;
 
-  // Fond : nuit bleu marine qui respire lentement
-  float f = fbm(p * 1.6 + vec2(t * 0.02, -t * 0.015));
-  vec3 col = mix(vec3(0.03, 0.02, 0.10), vec3(0.09, 0.07, 0.36), smoothstep(0.35, 0.95, f) * 0.85);
+  vec2 c = vec2(wide ? 0.30 : 0.02, wide ? 0.02 : 0.36);
+  c += mouse * 0.03 * uMouseOn;
+  float lw = wide ? 0.98 : 0.78;
 
-  // Grande orbite qui traverse la page
-  float rot = 0.32 + 0.04 * sin(t * 0.07);
-  mat2 R = mat2(cos(rot), -sin(rot), sin(rot), cos(rot));
-  vec2 c = vec2(uWide > 0.5 ? 0.38 : 0.02, uWide > 0.5 ? 0.02 : 0.36);
-  vec2 q = R * (p - c);
-  vec2 ab = vec2(uWide > 0.5 ? 1.15 : 0.62, uWide > 0.5 ? 0.30 : 0.18);
-  float orbit = ellipseLine(q, ab, 0.006);
-  float ang = t * 0.12 + 1.2;
-  vec2 moon = vec2(cos(ang), sin(ang)) * ab;
-  float moonD = length(q - moon);
-  float moonDisc = smoothstep(0.034, 0.028, moonD);
-  float moonShade = clamp(1.0 - length(q - moon - vec2(-0.01, 0.012)) / 0.034, 0.0, 1.0);
-  col = mix(col, vec3(0.45, 0.25, 1.0), orbit * 0.7 * uForm);
+  // Fond blanc, brume lilas autour du logo et sous le pointeur
+  float f = fbm(p * 1.8 + vec2(t * 0.015, -t * 0.01));
+  float halo = exp(-length((p - c) * vec2(0.8, 1.3)) * 2.1);
+  float fog = clamp(halo * 0.62 + (f - 0.42) * 0.22 * halo + lamp * 0.5, 0.0, 1.0) * (0.35 + 0.65 * uForm);
+  vec3 col = mix(vec3(1.0), vec3(0.80, 0.72, 1.0), fog);
 
-  // Le logo : se forme au chargement, se déforme sous le pointeur
-  float lw = uWide > 0.5 ? 1.02 : 0.78;
-  vec2 lc = c;
+  // Le logo se forme au chargement, se dissout au défilement
   vec2 warp = vec2(fbm(p * 3.0 + t * 0.2), fbm(p * 3.0 - t * 0.2 + 7.3)) - 0.5;
-  vec2 lp = p + warp * (0.9 * (1.0 - uForm) + 0.05 * lamp);
-  vec2 luv = (lp - lc) / vec2(lw, lw / uLogoAspect) + 0.5;
+  vec2 lp = p + warp * (0.9 * (1.0 - uForm) + 0.03 * lamp);
+  vec2 luv = (lp - c) / vec2(lw, lw / uLogoAspect) + 0.5;
   luv.y = 1.0 - luv.y;
   vec4 logo = vec4(0.0);
-  if (luv.x > 0.0 && luv.x < 1.0 && luv.y > 0.0 && luv.y < 1.0) logo = texture2D(uLogo, luv);
+  float body = 0.0;
+  bool inside = luv.x > 0.0 && luv.x < 1.0 && luv.y > 0.0 && luv.y < 1.0;
+  if (inside) { logo = texture2D(uLogo, luv); body = texture2D(uBody, luv).r; }
   float grain = noise(frag * 0.35);
   float appear = smoothstep(grain - 0.1, grain + 0.1, uForm * 1.2 - 0.1);
   float vanish = smoothstep(grain - 0.15, grain + 0.15, uScroll * 1.4);
-  float a = logo.a * appear * (1.0 - vanish);
-  col = mix(col, logo.rgb * (1.0 + lamp * 0.5), a);
+  float k = appear * (1.0 - vanish);
+  col = col * (1.0 - logo.a * k) + logo.rgb * (1.0 + lamp * 0.12) * k;
 
-  // Lune de l'orbite par-dessus le logo
-  col = mix(col, mix(vec3(0.35, 0.16, 0.85), vec3(0.98, 0.7, 1.0), moonShade), moonDisc * uForm);
-
-  // Lampe du pointeur
-  col += vec3(0.30, 0.16, 0.62) * lamp * 0.55;
+  // Deux lunes sur l'orbite du logo : devant le S en bas, derrière en haut
+  vec2 px = luv * vec2(936.0, 593.0);
+  float live = smoothstep(0.75, 1.0, uForm) * (1.0 - vanish);
+  float spin = t * 0.42;
+  for (int i = 0; i < 2; i++) {
+    float ang = spin + (i == 0 ? 0.6 : 3.74);
+    float R = i == 0 ? 36.0 : 27.0;
+    vec4 mo = moon(px, ang, R);
+    bool front = sin(ang) > 0.0;
+    float a = mo.a * live * (front ? 1.0 : (1.0 - body) * 0.92);
+    col = mix(col, mo.rgb * (front ? 1.0 : 0.88), a);
+  }
 
   // Trame : seuil de Bayer, puis couleur la plus proche de la palette
   float b = bayer8(frag) - 0.5;
-  float spread = 0.22 + 0.10 * lamp;
-  vec3 dc = nearest(col + b * spread);
+  vec3 dc = nearest(col + b * 0.2);
   gl_FragColor = vec4(dc, 1.0);
 }
 `;
 
 type Hero = { destroy(): void };
 
-export function mountHero(canvas: HTMLCanvasElement, logoSrc: string): Hero | null {
+export function mountHero(canvas: HTMLCanvasElement, logoSrc: string, bodySrc: string): Hero | null {
   const maybe = canvas.getContext("webgl", { antialias: false, alpha: false, preserveDrawingBuffer: false });
   if (!maybe) return null;
   const gl: WebGLRenderingContext = maybe;
@@ -148,31 +169,43 @@ export function mountHero(canvas: HTMLCanvasElement, logoSrc: string): Hero | nu
   const uRes = u("uRes"), uTime = u("uTime"), uMouse = u("uMouse"), uMouseOn = u("uMouseOn");
   const uForm = u("uForm"), uScroll = u("uScroll"), uWide = u("uWide"), uLogoAspect = u("uLogoAspect");
 
-  const tex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
-  for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  const makeTex = (unit: number, uniform: string) => {
+    const tex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.uniform1i(u(uniform), unit);
+    return tex;
+  };
+  const logoTex = makeTex(0, "uLogo");
+  const bodyTex = makeTex(1, "uBody");
   gl.uniform1f(uLogoAspect, 936 / 593);
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const CELL = 3;
   let w = 0, h = 0;
   let start = performance.now();
+  let pending = 2;
   let loaded = false;
   let raf = 0;
   let visible = true;
   const mouse = { x: 0, y: 0, tx: 0, ty: 0, on: 0, ton: 0 };
 
-  const img = new Image();
-  img.onload = () => {
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    loaded = true;
-    start = performance.now();
-    gl.uniform1f(uLogoAspect, img.naturalWidth / img.naturalHeight);
-    if (reduce) frame(performance.now());
+  const load = (src: string, unit: number, tex: WebGLTexture | null, aspect = false) => {
+    const img = new Image();
+    img.onload = () => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      if (aspect) gl.uniform1f(uLogoAspect, img.naturalWidth / img.naturalHeight);
+      if (--pending === 0) { loaded = true; start = performance.now(); if (reduce) frame(performance.now()); }
+    };
+    img.src = src;
   };
-  img.src = logoSrc;
+  load(logoSrc, 0, logoTex, true);
+  load(bodySrc, 1, bodyTex);
 
   const resize = () => {
     const r = canvas.getBoundingClientRect();

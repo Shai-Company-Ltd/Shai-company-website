@@ -15,8 +15,8 @@ export type AppEntry = {
   status: string;
   href?: string;
   hrefLabel?: string;
-  /** Rattachement dans le schéma : la SAS française ou le groupe. */
-  entity: "sas" | "groupe";
+  /** Rattachement dans le schéma : la SAS française ou NDF (non défini). */
+  entity: "sas" | "ndf";
 };
 
 export const apps: readonly AppEntry[] = [
@@ -69,7 +69,7 @@ export const apps: readonly AppEntry[] = [
     status: "Web",
     href: "https://app.bitixe.com",
     hrefLabel: "app.bitixe.com",
-    entity: "groupe",
+    entity: "sas",
   },
   {
     id: "fuel-tracker",
@@ -82,7 +82,7 @@ export const apps: readonly AppEntry[] = [
     status: "App Store, web",
     href: "https://fueltracker.fr",
     hrefLabel: "fueltracker.fr",
-    entity: "groupe",
+    entity: "ndf",
   },
   {
     id: "probagoal",
@@ -95,7 +95,7 @@ export const apps: readonly AppEntry[] = [
     status: "Web",
     href: "https://probagoal.com",
     hrefLabel: "probagoal.com",
-    entity: "groupe",
+    entity: "ndf",
   },
   {
     id: "love-map",
@@ -106,7 +106,7 @@ export const apps: readonly AppEntry[] = [
     line: "Une carte privée de souvenirs, partagée entre amis",
     detail: "Lieux, notes, photos et groupes.",
     status: "En cours",
-    entity: "groupe",
+    entity: "ndf",
   },
   {
     id: "1jour1fait",
@@ -117,7 +117,7 @@ export const apps: readonly AppEntry[] = [
     line: "Un fait de culture générale par jour",
     detail: "Application mobile avec quiz, favoris et archives.",
     status: "Mobile",
-    entity: "groupe",
+    entity: "ndf",
   },
   {
     id: "autotracker",
@@ -129,7 +129,7 @@ export const apps: readonly AppEntry[] = [
     status: "Arrive bientôt",
     href: "https://autotracker.fr",
     hrefLabel: "autotracker.fr",
-    entity: "groupe",
+    entity: "ndf",
   },
 ];
 
@@ -138,38 +138,34 @@ export type Entity = {
   name: string;
   kind: string;
   facts: string[];
-  source: string;
 };
 
-export const entities: Record<"holding" | "sas" | "participation", Entity> = {
+/**
+ * Structure donnée par Shaï (14 décembre 2026) : tout est centralisé en France.
+ * Le nom officiel de la holding est « Shai Company », sans « ltd. ».
+ * « NDF » veut dire « non défini » : ces apps n'ont pas encore d'entité définie.
+ */
+export const entities: Record<"holding" | "sas" | "ndf", Entity> = {
   holding: {
     id: "holding",
-    name: "Shai Company ltd.",
+    name: "Shai Company",
     kind: "Holding",
     facts: [
       "Société d’investissement et d’innovation technologique",
-      "Enregistrée aux Bahamas",
       "Édite et gère les applications du groupe",
     ],
-    source: "CGU de shaicompany.com",
   },
   sas: {
     id: "sas",
     name: "Shai Company France SAS",
-    kind: "Société française",
-    facts: [
-      "Détient une participation de 50 %",
-      "Fournit des services comme NotiaNote, NotiaNote Éducation et Left to Live",
-    ],
-    source: "Shaï",
+    kind: "Société",
+    facts: ["Fournit des services comme NotiaNote, NotiaNote Éducation, Left to Live et Bitixe"],
   },
-  participation: {
-    id: "participation",
-    // TODO : nom de la société détenue à 50 % non communiqué.
-    name: "Participation",
-    kind: "50 %",
-    facts: ["Société détenue à 50 % par Shai Company France SAS"],
-    source: "Shaï",
+  ndf: {
+    id: "ndf",
+    name: "NDF",
+    kind: "Non défini",
+    facts: ["Applications dont l’entité n’est pas encore définie"],
   },
 };
 

@@ -1,19 +1,16 @@
 /**
- * Vitrine horizontale des apps. Sur grand écran, la section reste épinglée et
- * le défilement vertical fait glisser la rangée ; on peut aussi la tirer.
- * Sur mobile, défilement horizontal natif avec aimantation.
+ * Rangée horizontale des apps, sans épinglage : le défilement de la page n'est
+ * jamais bloqué. On la fait avancer au doigt, à la souris (glisser), au
+ * pavé tactile, au clavier ou avec les flèches.
+ * L'app la plus proche du centre de la rangée, ou survolée, passe en couleur.
  */
 export function mountShowcase(section: HTMLElement) {
-  const pin = section.querySelector<HTMLElement>("[data-pin]")!;
   const track = section.querySelector<HTMLElement>("[data-track]")!;
   const bar = section.querySelector<HTMLElement>("[data-progress]")!;
+  const prev = section.querySelector<HTMLButtonElement>("[data-prev]")!;
+  const next = section.querySelector<HTMLButtonElement>("[data-next]")!;
   const cards = [...track.querySelectorAll<HTMLElement>(".app")];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const wideQ = matchMedia("(min-width: 900px)");
-  let pinned = false;
-  let maxX = 0;
-  let x = 0, tx = 0;
-  let raf = 0;
+  let hovered: HTMLElement | null = null;
   let active: HTMLElement | null = null;
 
   const setActive = (el: HTMLElement | null) => {
@@ -25,73 +22,57 @@ export function mountShowcase(section: HTMLElement) {
     active?.dispatchEvent(new Event("app:active"));
   };
 
-  function measure() {
-    pinned = wideQ.matches && !reduce.matches;
-    section.classList.toggle("is-pinned", pinned);
-    track.style.transform = "";
-    if (pinned) {
-      maxX = Math.max(0, track.scrollWidth - innerWidth);
-      section.style.height = `${innerHeight + maxX}px`;
-    } else {
-      section.style.height = "";
-    }
-    update();
-  }
-
-  function centerCard() {
-    const mid = innerWidth / 2;
+  function update() {
+    const max = track.scrollWidth - track.clientWidth;
+    bar.style.transform = `scaleX(${max > 0 ? Math.max(0.04, track.scrollLeft / max) : 1})`;
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft > max - 4;
+    const tr = track.getBoundingClientRect();
+    const mid = tr.left + tr.width / 2;
     let best: HTMLElement | null = null, bd = Infinity;
     for (const c of cards) {
       const r = c.getBoundingClientRect();
       const d = Math.abs(r.left + r.width / 2 - mid);
       if (d < bd) { bd = d; best = c; }
     }
-    const sr = section.getBoundingClientRect();
-    setActive(sr.top < innerHeight * 0.6 && sr.bottom > innerHeight * 0.4 ? best : null);
+    const vis = tr.top < innerHeight * 0.75 && tr.bottom > innerHeight * 0.25;
+    setActive(hovered ?? (vis ? best : null));
   }
 
-  function update() {
-    if (pinned) {
-      const top = section.getBoundingClientRect().top;
-      tx = Math.min(maxX, Math.max(0, -top));
-      bar.style.transform = `scaleX(${maxX ? tx / maxX : 0})`;
-      if (!raf) raf = requestAnimationFrame(loop);
-    } else {
-      const m = track.scrollWidth - track.clientWidth;
-      bar.style.transform = `scaleX(${m > 0 ? track.scrollLeft / m : 0})`;
-      centerCard();
-    }
-  }
+  const step = () => (cards[0]?.getBoundingClientRect().width ?? 320);
+  const go = (dir: number) => track.scrollBy({ left: dir * step(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
 
-  function loop() {
-    x += (tx - x) * 0.14;
-    if (Math.abs(tx - x) < 0.3) x = tx;
-    track.style.transform = `translate3d(${-x}px,0,0)`;
-    centerCard();
-    raf = x !== tx ? requestAnimationFrame(loop) : 0;
-  }
+  cards.forEach((c) => {
+    c.addEventListener("pointerenter", () => { hovered = c; update(); });
+    c.addEventListener("pointerleave", () => { hovered = null; update(); });
+    c.addEventListener("focusin", () => { hovered = c; update(); });
+    c.addEventListener("focusout", () => { hovered = null; update(); });
+  });
 
-  // Tirer la rangée à la souris : déplace le défilement de la page
-  let drag: { x: number; y: number } | null = null;
+  // Glisser à la souris
+  let drag: { x: number; left: number; moved: boolean } | null = null;
   track.addEventListener("pointerdown", (e) => {
-    if (!pinned || e.pointerType !== "mouse" || (e.target as HTMLElement).closest("a")) return;
-    drag = { x: e.clientX, y: scrollY };
-    track.setPointerCapture(e.pointerId);
-    track.classList.add("is-dragging");
+    if (e.pointerType !== "mouse" || e.button !== 0 || (e.target as HTMLElement).closest("a,button")) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
   });
-  track.addEventListener("pointermove", (e) => {
+  addEventListener("pointermove", (e) => {
     if (!drag) return;
-    scrollTo({ top: drag.y - (e.clientX - drag.x) * 1.4, behavior: "instant" as ScrollBehavior });
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; track.classList.add("is-dragging"); }
+    if (drag.moved) track.scrollLeft = drag.left - dx;
   });
-  const end = () => { drag = null; track.classList.remove("is-dragging"); };
-  track.addEventListener("pointerup", end);
-  track.addEventListener("pointercancel", end);
+  const end = () => {
+    if (!drag) return;
+    track.classList.remove("is-dragging");
+    drag = null;
+  };
+  addEventListener("pointerup", end);
+  addEventListener("pointercancel", end);
 
-  addEventListener("scroll", update, { passive: true });
   track.addEventListener("scroll", update, { passive: true });
-  addEventListener("resize", measure);
-  wideQ.addEventListener("change", measure);
-  reduce.addEventListener("change", measure);
-  void pin;
-  measure();
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
 }

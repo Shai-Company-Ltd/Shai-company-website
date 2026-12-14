@@ -15,7 +15,7 @@ const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export type DitherLogo = { setActive(on: boolean): void };
 
-export function ditherLogo(canvas: HTMLCanvasElement, src: string, ink = "#c9bfff", grid = 72): DitherLogo {
+export function ditherLogo(canvas: HTMLCanvasElement, src: string, ink = "#5a32e8", grid = 72): DitherLogo {
   const ctx = canvas.getContext("2d")!;
   const N = grid;
   canvas.width = N;
@@ -54,12 +54,12 @@ export function ditherLogo(canvas: HTMLCanvasElement, src: string, ink = "#c9bff
           d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = 255 * a;
           continue;
         }
-        const lum = Math.pow((0.299 * r + 0.587 * g + 0.114 * b) / 255, 1.3) * a;
+        const dark = 1 - (0.299 * r + 0.587 * g + 0.114 * b) / 255;
         const t = BAYER[(y & 7) * 8 + (x & 7)];
-        if (lum > t) {
+        if (a * (0.2 + 0.8 * dark) > t) {
           d[i] = inkRGB[0]; d[i + 1] = inkRGB[1]; d[i + 2] = inkRGB[2]; d[i + 3] = 255;
-        } else if (a * 0.75 > t) {
-          d[i] = 98; d[i + 1] = 58; d[i + 2] = 232; d[i + 3] = 255;
+        } else if (a * 0.8 > t) {
+          d[i] = 205; d[i + 1] = 192; d[i + 2] = 255; d[i + 3] = 255;
         }
       }
     }
