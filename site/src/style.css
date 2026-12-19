@@ -130,6 +130,8 @@ h2 { font-size: clamp(32px, 3.8vw, 56px); line-height: 1.04; font-weight: 500; l
 .tree-panel ul { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); }
 .tree-panel li { padding-left: 20px; position: relative; }
 .tree-panel li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--violet); }
+.panel-note { font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+.node--mid .node-kind { white-space: nowrap; }
 .panel-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; }
 .tree-panel .link { width: fit-content; font-size: 14px; }
 
@@ -187,6 +189,9 @@ h2 { font-size: clamp(32px, 3.8vw, 56px); line-height: 1.04; font-weight: 500; l
 .footer-lead img { margin-bottom: 12px; }
 .footer-name { font-size: 28px; font-weight: 500; letter-spacing: -0.03em; color: var(--navy); }
 .footer-tag { color: var(--ink-2); max-width: 20em; }
+.footer-addr, .contact-addr { font-style: normal; color: var(--ink-2); }
+.footer-addr { margin-top: 8px; line-height: 1.5; }
+.contact-addr { display: block; margin-top: 24px; font-size: 17px; }
 .footer-mail { margin-top: 16px; font-family: var(--mono); font-size: 14px; color: var(--violet-ink); text-decoration: none; border-bottom: 1px solid rgba(106, 31, 224, 0.3); padding-bottom: 2px; }
 .footer-mail:hover { color: var(--navy); border-color: var(--navy); }
 .footer-cols { display: grid; grid-template-columns: 1fr 1fr 1.7fr; gap: 40px 32px; align-content: start; }

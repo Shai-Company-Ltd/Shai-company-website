@@ -17,7 +17,7 @@ export type AppEntry = {
   detail: string;
   status: string;
   ctas: Cta[];
-  parent: "sas" | "ndf" | "notianote";
+  parent: "sas" | "ndf" | "ou" | "notianote";
   tint: string;
 };
 
@@ -60,7 +60,7 @@ export const apps: readonly AppEntry[] = [
     name: "NotiaNote Éducation",
     short: "NotiaNote Éducation",
     logo: NN,
-    parent: "notianote",
+    parent: "ndf",
     tint: "#5a6bff",
     // notianote.fr/edu
     line: "La vie scolaire des établissements",
@@ -86,7 +86,7 @@ export const apps: readonly AppEntry[] = [
     id: "bitixe",
     name: "Bitixe",
     logo: "/apps/bitixe.svg",
-    parent: "sas",
+    parent: "ou",
     tint: "#0167f8",
     // bitixe.com, shai.biz/blog/bitixe
     line: "Le trading crypto, en français",
@@ -129,17 +129,19 @@ export type Entity = {
   id: string;
   name: string;
   kind: string;
+  /** Mention sobre sous le nom (ex. société en cours de création). */
+  note?: string;
   facts: string[];
   logo?: string;
 };
 
 /**
- * Structure donnée par Shaï (14 décembre 2026) : tout est centralisé en France.
+ * Structure donnée par Shaï (19 décembre 2026) : Shai Company France SAS (NotiaNote App et IA, Left to Live),
+ * Bitixe OÜ (société estonienne en cours de création, Bitixe), NDF (NotiaNote Éducation, Fuel Tracker, ProbaGoal).
  * Le nom officiel de la holding est « Shai Company », sans « ltd. ».
  * « NDF » veut dire « non défini » : ces apps n'ont pas encore d'entité définie.
- * NotiaNote regroupe trois offres : App, IA, Éducation.
  */
-export const entities: Record<"holding" | "sas" | "ndf" | "notianote", Entity> = {
+export const entities: Record<"holding" | "sas" | "ou" | "ndf" | "notianote", Entity> = {
   holding: {
     id: "holding",
     name: "Shai Company",
@@ -153,13 +155,20 @@ export const entities: Record<"holding" | "sas" | "ndf" | "notianote", Entity> =
     id: "sas",
     name: "Shai Company France SAS",
     kind: "Société",
-    facts: ["Fournit des services comme NotiaNote, NotiaNote Éducation, Left to Live et Bitixe"],
+    facts: ["Édite NotiaNote (application et IA) et Left to Live"],
+  },
+  ou: {
+    id: "ou",
+    name: "Bitixe OÜ",
+    kind: "En construction",
+    note: "Disponible dans quelques mois",
+    facts: ["Société estonienne en cours de création", "Accueillera Bitixe"],
   },
   ndf: {
     id: "ndf",
     name: "NDF",
     kind: "Non défini",
-    facts: ["Applications dont l’entité n’est pas encore définie"],
+    facts: ["Applications dont l’entité n’est pas encore définie", "NotiaNote Éducation, Fuel Tracker et ProbaGoal"],
   },
   notianote: {
     id: "notianote",
@@ -168,7 +177,7 @@ export const entities: Record<"holding" | "sas" | "ndf" | "notianote", Entity> =
     logo: NN,
     facts: [
       "La vie scolaire dans une seule appli",
-      "Trois offres : l’application, l’IA Notia et NotiaNote Éducation pour les établissements",
+      "Deux offres dans Shai Company France SAS : l’application et l’IA Notia",
     ],
   },
 };
@@ -176,8 +185,9 @@ export const entities: Record<"holding" | "sas" | "ndf" | "notianote", Entity> =
 /** Ordre d’affichage des enfants de chaque nœud du schéma. */
 export const childrenOf = (id: string): string[] => {
   switch (id) {
-    case "holding": return ["sas", "ndf"];
-    case "sas": return ["notianote", "left-to-live", "bitixe"];
+    case "holding": return ["sas", "ou", "ndf"];
+    case "sas": return ["notianote", "left-to-live"];
+    case "ou": return apps.filter((a) => a.parent === "ou").map((a) => a.id);
     case "notianote": return apps.filter((a) => a.parent === "notianote").map((a) => a.id);
     case "ndf": return apps.filter((a) => a.parent === "ndf").map((a) => a.id);
     default: return [];
@@ -186,10 +196,10 @@ export const childrenOf = (id: string): string[] => {
 
 export const parentOf = (id: string): string | null => {
   if (id === "holding") return null;
-  if (id === "sas" || id === "ndf") return "holding";
+  if (id === "sas" || id === "ou" || id === "ndf") return "holding";
   if (id === "notianote") return "sas";
   const a = apps.find((x) => x.id === id);
-  return a ? (a.parent === "sas" || a.parent === "ndf" || a.parent === "notianote" ? a.parent : null) : null;
+  return a ? a.parent : null;
 };
 
 export const contactEmail = "contact@shaicompany.com";

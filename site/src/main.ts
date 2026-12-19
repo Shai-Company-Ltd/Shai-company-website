@@ -24,9 +24,11 @@ const nameOf = (id: string) => apps.find((a) => a.id === id)?.short ?? apps.find
 const treeItem = (id: string, depth: number): string => {
   const kids = childrenOf(id);
   const logo = logoOf(id);
+  const note = (entities as Record<string, { kind: string; note?: string }>)[id];
+  const status = id === "ou" && note ? `<span class="node-kind">${esc(note.kind)}</span>` : "";
   const label = depth === 0
     ? `<span class="node-name">${esc(nameOf(id))}</span>`
-    : `${logo ? `<img src="${logo}" alt="" loading="lazy">` : ""}<span class="node-name">${esc(nameOf(id))}</span>`;
+    : `${logo ? `<img src="${logo}" alt="" loading="lazy">` : ""}<span class="node-name">${esc(nameOf(id))}</span>${status}`;
   const cls = depth === 0 ? "node--root" : depth === 1 ? "node--mid" : "node--app" + (kids.length ? " node--group" : "");
   return `<div class="item d${depth}"><div class="slot"><button class="node ${cls}" type="button" data-node="${id}">${label}</button></div>${
     kids.length ? `<div class="kids">${kids.map((k) => treeItem(k, depth + 1)).join("")}</div>` : ""}</div>`;
@@ -70,15 +72,15 @@ const nnGroup = `<li class="pf-group">
       <ul class="pf-sub">${nnKids.map((a) => pfRow(a, true)).join("")}</ul>
     </li>`;
 
-const pfEntity = (id: "sas" | "ndf") => {
+const pfEntity = (id: "sas" | "ou" | "ndf") => {
   const e = entities[id];
   const items = id === "sas"
     ? nnGroup + apps.filter((a) => a.parent === "sas").map((a) => pfRow(a, false)).join("")
-    : apps.filter((a) => a.parent === "ndf").map((a) => pfRow(a, false)).join("");
+    : apps.filter((a) => a.parent === id).map((a) => pfRow(a, false)).join("");
   return `<div class="pf-entity">
       <header class="pf-entity-head">
         <h3>${esc(e.name)}</h3>
-        ${id === "ndf" ? `<p>${esc(e.kind)}</p>` : ""}
+        ${id === "sas" ? "" : `<p>${esc(e.kind)}</p>`}${e.note ? `<p>${esc(e.note)}</p>` : ""}
       </header>
       <ul class="pf-list">${items}</ul>
     </div>`;
@@ -96,7 +98,7 @@ const html = `
     <div class="hero-fallback" aria-hidden="true"></div>
     <div class="hero-text">
       <h1>Shai Company</h1>
-      <p class="lede">Des applications du quotidien, de la vie scolaire au trading crypto, conçues et éditées depuis la France.</p>
+      <p class="lede">Groupe d’applications international : des applications du quotidien, de la vie scolaire au trading crypto.</p>
       <div class="actions">
         <a class="btn" href="#apps">Voir les applications</a>
         <a class="link" href="#structure">Voir l’organisation</a>
@@ -124,6 +126,7 @@ const html = `
     </div>
     <div class="portfolio">
       ${pfEntity("sas")}
+      ${pfEntity("ou")}
       ${pfEntity("ndf")}
     </div>
   </section>
@@ -134,6 +137,7 @@ const html = `
       <p class="eyebrow">03 · Contact</p>
       <h2 id="contact-title">Une question sur une application ou sur le groupe</h2>
       <a class="mail" href="mailto:${contactEmail}">${contactEmail}</a>
+      <address class="contact-addr">8 bis Rue Abel, 75012 Paris</address>
     </div>
   </section>
 </main>
@@ -143,7 +147,8 @@ const html = `
     <div class="footer-lead">
       <img src="/brand/mark-64.png" alt="" width="40" height="40">
       <p class="footer-name">Shai Company</p>
-      <p class="footer-tag">Holding d’applications, basée en France.</p>
+      <p class="footer-tag">Groupe d’applications international.</p>
+      <address class="footer-addr">8 bis Rue Abel<br>75012 Paris</address>
       <a class="footer-mail" href="mailto:${contactEmail}">${contactEmail}</a>
     </div>
     <nav class="footer-cols" aria-label="Liens du pied de page">

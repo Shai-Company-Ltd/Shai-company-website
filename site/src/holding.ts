@@ -82,7 +82,7 @@ export function mountHolding(tree: HTMLElement) {
       cs.length ? `<p class="panel-links">${cs.map((c) => `<a class="link" href="${c.href}" target="_blank" rel="noopener">${esc(c.label)} ↗</a>`).join("")}</p>` : "";
     if (ent) {
       const kids = (id === "notianote" ? apps.filter((a) => a.parent === "notianote") : []).map((a) => ({ label: a.short ?? a.name, href: a.ctas[0].href }));
-      body = `${id === "holding" ? "" : `<p class="panel-kind">${esc(ent.kind)}</p>`}<h3>${esc(ent.name)}</h3>
+      body = `${id === "holding" ? "" : `<p class="panel-kind">${esc(ent.kind)}</p>`}<h3>${esc(ent.name)}</h3>${ent.note ? `<p class="panel-note">${esc(ent.note)}</p>` : ""}
         <ul>${ent.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>${links(kids)}`;
     } else if (app) {
       body = `<p class="panel-kind">${esc(app.status)}</p><h3>${esc(app.name)}</h3>
