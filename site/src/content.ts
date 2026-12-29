@@ -344,7 +344,7 @@ export type Entity = {
  * Shai Company (nom commercial) →
  * - Shai Company France SAS (NotiaNote App et IA, Left to Live)
  * - Bitixe OÜ (société estonienne en cours de création → Bitixe)
- * - NDF (NotiaNote Éducation, Fuel Tracker, ProbaGoal, puis en construction : Love Map, 1 jour 1 fait, AutoTracker)
+ * - Kesag (NotiaNote Éducation, Fuel Tracker, ProbaGoal, puis en construction : Love Map, 1 jour 1 fait, AutoTracker)
  */
 export const entities: Record<"holding" | "sas" | "ou" | "ndf" | "notianote", Entity> = {
   holding: {
@@ -410,31 +410,31 @@ export const entities: Record<"holding" | "sas" | "ou" | "ndf" | "notianote", En
   },
   ndf: {
     id: "ndf",
-    name: "NDF",
+    name: "Kesag",
     kind: {
-      fr: "Non défini",
-      en: "Undefined",
-      es: "No definido",
-      de: "Nicht definiert",
+      fr: "En cours de création",
+      en: "Being set up",
+      es: "En proceso de creación",
+      de: "In Gründung",
     },
     facts: {
       fr: [
-        "Applications dont l’entité n’est pas encore définie",
+        "Société en cours de création",
         "NotiaNote Éducation, Fuel Tracker et ProbaGoal",
         "En construction : Love Map, 1 jour 1 fait et AutoTracker",
       ],
       en: [
-        "Applications whose entity is not yet defined",
+        "Company currently being set up",
         "NotiaNote Éducation, Fuel Tracker and ProbaGoal",
         "In development: Love Map, 1 jour 1 fait and AutoTracker",
       ],
       es: [
-        "Aplicaciones cuya entidad aún no está definida",
+        "Sociedad en proceso de creación",
         "NotiaNote Éducation, Fuel Tracker y ProbaGoal",
         "En construcción: Love Map, 1 jour 1 fait y AutoTracker",
       ],
       de: [
-        "Anwendungen ohne festgelegte Gesellschaft",
+        "Gesellschaft in Gründung",
         "NotiaNote Éducation, Fuel Tracker und ProbaGoal",
         "In Entwicklung: Love Map, 1 jour 1 fait und AutoTracker",
       ],

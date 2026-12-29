@@ -29,7 +29,7 @@ const treeItem = (id: string, depth: number, lang: Lang): string => {
   const logo = logoOf(id);
   const mono = monogramOf(id);
   const ent = (entities as Record<string, (typeof entities)["holding"]>)[id];
-  const entStatus = id === "ou" && ent ? `<span class="node-kind">${esc(ent.kind[lang])}</span>` : "";
+  const entStatus = (id === "ou" || id === "ndf") && ent ? `<span class="node-kind">${esc(ent.kind[lang])}</span>` : "";
   const mark = logo
     ? `<img src="${logo}" alt="" loading="lazy">`
     : mono
