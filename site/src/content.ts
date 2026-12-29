@@ -180,7 +180,7 @@ export const apps: readonly AppEntry[] = [
     ctas: [
       {
         label: { fr: "En savoir plus", en: "Learn more", es: "Más información", de: "Mehr erfahren" },
-        href: "https://notianote.fr/edu/",
+        href: "https://education.notianote.fr/",
       },
     ],
   },
